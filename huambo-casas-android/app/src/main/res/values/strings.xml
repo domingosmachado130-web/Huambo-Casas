@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HUAMBO CASAS</string>
+    <string name="app_url">https://domingosmachdado130-web.github.io/Huambo-Casas/</string>
+    <string name="no_internet_title">Sem ligação à internet</string>
+    <string name="no_internet_msg">Verifique a ligação de dados móveis ou Wi-Fi e tente novamente.</string>
+    <string name="retry_label">Tentar novamente</string>
+    <string name="whatsapp_owner">933977529</string>
+</resources>

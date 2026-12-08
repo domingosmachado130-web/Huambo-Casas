@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HuamboCasas" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/emerald_primary</item>
+        <item name="colorSecondary">@color/emerald_secondary</item>
+        <item name="android:statusBarColor">@color/emerald_primary</item>
+    </style>
+</resources>
