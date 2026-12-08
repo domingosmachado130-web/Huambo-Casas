@@ -864,4 +864,4 @@
 
       <div style="padding:14px;">
         <div class="plans-three-col" id="plansSelector">
-          <div class="plan-box selectindex.
+          <div class="plan-box select
