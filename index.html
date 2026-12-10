@@ -1,238 +1,249 @@
 <!DOCTYPE html>
-<html lang="pt-AO">
+<html lang="pt">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HUAMBO CASAS — Só casa verificada. Sem burla.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f5b">
+<title>HUAMBO CASAS — Plataforma Imobiliária</title>
 <style>
-:root{--bg-main:#0D0E24;--bg-card:#17193B;--bg-input:#222552;--bg-soft:#191C42;--border-card:#2C2F66;--border-input:#3B3F85;--border-accent:#7C5CFF;--primary:#7C5CFF;--primary-hover:#6A48F5;--primary-soft:rgba(124,92,255,.16);--text-main:#FFF;--text-sub:#B8BCE0;--text-muted:#8A8FB8;--ok-bg:rgba(34,197,94,.16);--ok-text:#4ADE80;--radius-lg:20px;--radius-md:14px;--radius-sm:10px;--radius-pill:999px}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg-main);color:var(--text-main);min-height:100vh;display:flex;justify-content:center;line-height:1.45}
-.app-shell{width:100%;max-width:480px;min-height:100vh;background:var(--bg-main);position:relative;padding-bottom:96px;border-left:1px solid rgba(124,92,255,.14);border-right:1px solid rgba(124,92,255,.14)}
-.hidden{display:none!important}
-.top-header{padding:18px 18px 12px;background:linear-gradient(180deg,rgba(23,25,59,.96),rgba(13,14,36,.92));border-bottom:1px solid var(--border-card);position:sticky;top:0;z-index:30}
-.brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand-title{font-size:1.35rem;font-weight:800}.brand-title span{color:var(--primary)}
-.brand-motto{font-size:.82rem;color:var(--text-sub);margin-top:2px}
-.icon-btn{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--bg-soft);border:1px solid var(--border-input);color:var(--text-main);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.zone-pills{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.zone-pills::-webkit-scrollbar{display:none}
-.zone-pill{flex:0 0 auto;padding:7px 13px;border-radius:var(--radius-pill);font-size:.8rem;font-weight:600;background:var(--bg-soft);color:var(--text-sub);border:1px solid var(--border-input);cursor:pointer;white-space:nowrap}
-.zone-pill.active{background:var(--primary-soft);border-color:var(--border-accent);color:var(--text-main)}
-.screen{padding:16px}.card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-lg);padding:18px;margin-bottom:14px}
-.section-title{font-size:1.05rem;font-weight:700;margin-bottom:4px}.section-sub{font-size:.85rem;color:var(--text-sub);margin-bottom:14px}
-.form-group{margin-bottom:14px}.form-label{display:block;font-size:.85rem;font-weight:600;color:var(--text-sub);margin-bottom:6px}
-.form-input,.form-select,.form-textarea{width:100%;background:var(--bg-input);border:1.5px solid var(--border-input);border-radius:var(--radius-md);padding:12px 14px;color:var(--text-main);font-size:.94rem;outline:none}
-.form-input::placeholder{color:var(--text-muted)}
-.btn-primary{width:100%;padding:13px 16px;border:none;border-radius:var(--radius-md);background:var(--primary);color:#FFF;font-size:.96rem;font-weight:700;cursor:pointer}
-.btn-secondary{width:100%;padding:12px 16px;border-radius:var(--radius-md);background:var(--bg-soft);border:1.5px solid var(--border-input);color:var(--text-main);font-size:.9rem;font-weight:600;cursor:pointer}
-.btn-sm{padding:8px 11px;font-size:.78rem;border-radius:var(--radius-sm);font-weight:600;cursor:pointer;border:1px solid var(--border-input);background:var(--bg-soft);color:var(--text-main)}
-.btn-sm.primary{background:var(--primary);border-color:var(--primary);color:#FFF}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg-soft);padding:4px;border-radius:var(--radius-md);border:1px solid var(--border-card);margin-bottom:16px}
-.auth-tab{padding:9px;border:none;border-radius:var(--radius-sm);background:transparent;color:var(--text-sub);font-weight:700;cursor:pointer}.auth-tab.active{background:var(--primary);color:#FFF}
-.ad-banner{background:linear-gradient(135deg,#251F5C,#17193B 65%,#2D1B69);border:1px solid var(--border-accent);border-radius:var(--radius-lg);padding:16px;margin-bottom:14px}
-.ad-tag{display:inline-block;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:var(--radius-pill);background:var(--primary-soft);color:#C7B8FF;border:1px solid rgba(124,92,255,.45);margin-bottom:8px}
-.props-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.prop-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column}
-.prop-thumb{width:100%;height:112px;object-fit:cover;background:var(--bg-soft);display:block}
-.prop-body{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
-.badge-ok{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-pill);background:var(--ok-bg);color:var(--ok-text);width:fit-content}
-.prop-title{font-size:.9rem;font-weight:700}.prop-price{font-size:.88rem;font-weight:800;color:#A68FFF}.prop-loc{font-size:.76rem;color:var(--text-sub)}
-.prop-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px}
-.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.metric-box{background:var(--bg-soft);border:1px solid var(--border-input);border-radius:var(--radius-md);padding:10px 8px;text-align:center}
-.metric-val{font-size:1.15rem;font-weight:800}.metric-lbl{font-size:.72rem;color:var(--text-sub);margin-top:2px}
-.pending-item{background:var(--bg-soft);border:1px solid var(--border-input);border-radius:var(--radius-md);padding:12px;margin-bottom:10px}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(23,25,59,.96);border-top:1px solid var(--border-card);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px 10px;z-index:40}
-.nav-item{background:none;border:none;color:var(--text-sub);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;font-weight:600;cursor:pointer}
-.nav-item.active{color:#A68FFF}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#23275C;color:#FFF;border:1px solid var(--border-accent);padding:10px 16px;border-radius:var(--radius-pill);font-size:.84rem;font-weight:600;z-index:100;max-width:90%;text-align:center}
+:root{--g:#087f5b;--g2:#10a875;--pale:#e8f7ef;--bg:#f3f8f5;--ink:#183027;--muted:#6b7b72;--line:#dce9e1;--white:#fff;--red:#b83232;--amber:#946200}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 30px #173b2b0c}
+header{background:linear-gradient(120deg,var(--g),var(--g2));color:white;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font-size:26px;font-weight:900;letter-spacing:-.6px}.logo span{color:#d5ffe8}.tagline{font-size:13px;color:#e9fff2;margin-top:4px}.header-right{display:flex;align-items:center;gap:8px}.header-right button{background:#ffffff20;color:#fff;border:1px solid #ffffff70;border-radius:10px;padding:9px 12px}
+main{padding:22px;max-width:1000px;margin:auto}.hidden{display:none!important}.card{border:1px solid var(--line);border-radius:17px;background:#fff;padding:19px;margin-bottom:16px;box-shadow:0 5px 18px #103c2609}.hero{background:linear-gradient(135deg,#effaf3,#fff);padding:25px}.hero h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:13px}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:0 0 8px}
+label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbded2;border-radius:10px;background:#fcfefc;color:var(--ink);outline-color:var(--g)}textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:750}.primary{background:var(--g);color:white}.secondary{background:white;color:var(--g);border:1px solid #a9cdb8}.danger{background:#fff2f2;color:var(--red);border:1px solid #efcaca}.full{width:100%}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{background:var(--pale);border:1px solid var(--line);border-radius:13px;padding:15px}.stat b{display:block;font-size:25px;color:var(--g)}.stat span{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--line);background:#fbfefc}nav button{background:#fff;border:1px solid var(--line);color:var(--g);padding:10px 14px;border-radius:22px;font-weight:700}nav button.active{background:var(--g);color:#fff}
+.property-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.property{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white}.property img{width:100%;height:175px;object-fit:cover;background:#eaf2ec}.property-body{padding:14px}.price{font-size:21px;font-weight:900;color:var(--g);margin:9px 0}.badge{display:inline-block;border-radius:20px;padding:5px 9px;background:#dff7e9;color:#08754e;font-size:11px;font-weight:800}.badge.pending{background:#fff2d5;color:var(--amber)}.badge.rejected{background:#ffeded;color:var(--red)}.actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.actions button{flex:1;min-width:85px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);background:#f7fbf8}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.role-card{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;text-align:left}.role-card strong{display:block;color:var(--g);font-size:16px;margin:8px 0}.notice{padding:12px;border-radius:10px;background:var(--pale);color:#086b4a;margin:12px 0}.error{color:var(--red);font-size:13px;margin-top:8px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.plan{padding:12px 8px;border:1px solid var(--line);background:#fff;border-radius:12px;text-align:left;font-size:12px}.plan b{display:block;color:var(--g);font-size:17px;margin:7px 0}.plan.selected{border:2px solid var(--g);background:var(--pale)}
+footer{padding:22px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:600px){header{padding:16px}main{padding:13px}.logo{font-size:21px}.header-right{flex-direction:column;align-items:flex-end}nav{padding:10px;gap:6px}nav button{font-size:12px;padding:9px 11px}.plan-grid{grid-template-columns:1fr}.row{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
-<div class="app-shell"><div id="app"></div><div id="toast-box" class="toast hidden"></div></div>
-<script>
-const DB_KEYS={props:"hc_props_v2",users:"hc_users_v2",session:"hc_session_v2",likes:"hc_likes_v2",stats:"hc_stats_v2",admin:"hc_admin_v2"};
-const ADMIN_AUTH={email:"dono@huambocasas.ao",pass:"HuamboDono2026"};
-const SEED_PROPS=[
-{id:"prop-1",title:"Casa T3 com quintal vedado",bairro:"Benfica",zone:"Huambo Cidade",tipo:"Arrendamento",preco:150000,plano:"Destaque",pub:true,status:"APROVADO",gostos:24,whatsapp:"244923000111",foto:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=70",ref:"HC-SEED-101"},
-{id:"prop-2",title:"Apartamento T2 · Quadra 11",bairro:"Bloco 5 · Ap. 12",zone:"Centralidade da Caála",tipo:"Arrendamento",preco:120000,plano:"Mensal",pub:true,status:"APROVADO",gostos:31,whatsapp:"244923000222",foto:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=70",ref:"HC-SEED-102"},
-{id:"prop-3",title:"Vivenda T4 moderna",bairro:"CRC",zone:"Caála",tipo:"Venda",preco:18500000,plano:"Destaque",pub:true,status:"APROVADO",gostos:19,whatsapp:"244923000333",foto:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70",ref:"HC-SEED-103"}
-];
-let state={screen:"auth",authMode:"login",tipo:"Arrendamento",zone:"Todas",cent:"Centralidade da Caála",draft:null,comprovativo:""};
-function loadData(k,f){try{const r=localStorage.getItem(k);return r?JSON.parse(r):f}catch{return f}}
-function saveData(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function fmtKz(v){return Number(v||0).toLocaleString("pt-PT")+" Kz"}
-function toast(m){const b=document.getElementById("toast-box");b.textContent=m;b.classList.remove("hidden");clearTimeout(window.__t);window.__t=setTimeout(()=>b.classList.add("hidden"),2800)}
-function openWA(phone,title){const s=loadData(DB_KEYS.stats,{wa:48});s.wa=(s.wa||0)+1;saveData(DB_KEYS.stats,s);const clean=String(phone||"244923000000").replace(/\D/g,"");window.open(`https://wa.me/${clean}?text=${encodeURIComponent(`Olá, vi "${title}" no HUAMBO CASAS e quero informações.`)}`,"_blank")}
-function toggleLike(id,e){if(e)e.stopPropagation();const likes=loadData(DB_KEYS.likes,[]);const props=loadData(DB_KEYS.props,[]);const p=props.find(x=>x.id===id);if(!p)return;if(likes.includes(id)){p.gostos=Math.max(0,(p.gostos||0)-1);saveData(DB_KEYS.likes,likes.filter(x=>x!==id))}else{p.gostos=(p.gostos||0)+1;likes.push(id);saveData(DB_KEYS.likes,likes)}saveData(DB_KEYS.props,props);render()}
-function renderAuth(){
-return `<section class="screen">
-<div class="top-header" style="position:static;border-radius:20px;margin-bottom:14px"><div class="brand-row"><div><div class="brand-title">HUAMBO <span>CASAS</span></div><div class="brand-motto">Só casa verificada. Sem burla.</div></div><div class="icon-btn">🛡️</div></div>
-<div class="zone-pills"><span class="zone-pill active">📍 Huambo Cidade</span><span class="zone-pill">📍 Caála</span><span class="zone-pill">🏢 Centralidade</span></div></div>
-<div class="card">
-<div class="auth-tabs"><button class="auth-tab ${state.authMode==="login"?"active":""}" onclick="state.authMode='login';render()">Entrar</button><button class="auth-tab ${state.authMode==="register"?"active":""}" onclick="state.authMode='register';render()">Criar Conta</button></div>
-<h1 class="section-title" style="font-size:1.2rem">${state.authMode==="register"?"Criar conta no Huambo Casas":"Bem-vindo ao Huambo Casas"}</h1>
-<p class="section-sub">${state.authMode==="register"?"Registe-se com e-mail ou número para interagir e publicar.":"Entre ou crie conta com e-mail ou número para ver casas verificadas."}</p>
-<form onsubmit="handleAuth(event)">
-${state.authMode==="register"?`<div class="form-group"><label class="form-label">Nome completo</label><input id="a-nome" class="form-input" placeholder="Ex: António Manuel" /></div>`:""}
-<div class="form-group"><label class="form-label">Email ou telefone</label><input id="a-id" class="form-input" placeholder="o.seu@email.com ou 9XX XXX XXX" required /></div>
-<div class="form-group"><label class="form-label">Senha</label><input id="a-pw" type="password" class="form-input" placeholder="••••••••" required /></div>
-<button type="submit" class="btn-primary">${state.authMode==="register"?"CRIAR CONTA GRÁTIS":"ENTRAR"}</button>
-</form>
-<div style="text-align:center;font-size:.82rem;color:var(--text-muted);margin:14px 0">Acesso obrigatório com conta por e-mail ou número</div>
-<button class="btn-secondary" style="margin-bottom:10px" onclick="state.authMode=state.authMode==='login'?'register':'login';render()">${state.authMode==="login"?"👤+ Criar conta grátis":"🔑 Já tenho conta — Entrar"}</button>
-<button class="btn-secondary" onclick="toast('No navegador, toque no menu e escolha Adicionar ao ecrã inicial.')">⬇️ Instalar aplicação no telemóvel</button>
-</div><p style="text-align:center;font-size:.78rem;color:var(--text-muted);padding:8px 16px">Huambo Casas · Só casa verificada. Sem burla.</p></section>`}
-function handleAuth(e){e.preventDefault();const id=document.getElementById("a-id").value.trim().toLowerCase();const pw=document.getElementById("a-pw").value;const nome=(document.getElementById("a-nome")?.value||"").trim();if(!id||!pw)return;const users=loadData(DB_KEYS.users,[]);let u=users.find(x=>x.identifier===id);if(!u){u={id:"usr-"+Date.now(),name:nome||id.split("@")[0],identifier:id,password:pw};users.push(u);saveData(DB_KEYS.users,users)}saveData(DB_KEYS.session,{userId:u.id,nome:u.name,identifier:u.identifier});state.screen="home";render();toast("Bem-vindo ao Huambo Casas!")}
+<div class="app">
+<header>
+ <div><div class="logo">HUAMBO <span>CASAS</span> 🏡</div><div class="tagline">Imóveis, confiança e oportunidades no Huambo.</div></div>
+ <div class="header-right"><span id="sessionLabel" class="small">Visitante</span><button id="logoutBtn" class="hidden" onclick="logout()">Sair</button></div>
+</header>
 
-function renderHome() {
-  const approved = loadData(DB_KEYS.props, []).filter((p) => p.status === "APROVADO");
-  const liked = loadData(DB_KEYS.likes, []);
-  const pubList = approved.filter((p) => p.pub);
-  const filtered = approved.filter((p) => p.tipo === state.tipo && (state.zone === "Todas" || p.zone === state.zone || (state.zone === "Centralidade" && p.zone.includes("Centralidade"))));
-  return `
-    <section class="screen">
-      <div class="ad-banner">
-        <span class="ad-tag">PUBLICIDADE</span>
-        <div style="font-weight:700; margin-bottom:4px;">Destaque o seu imóvel ou produto no Huambo</div>
-        <p class="section-sub" style="margin-bottom:10px;">Aprovação verificada e contacto direto no WhatsApp.</p>
-        <button class="btn-sm primary" onclick="state.screen='publish'; render();">Promover agora</button>
-      </div>
-      <div class="card" style="padding:12px;">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn-sm ${state.tipo === "Arrendamento" ? "primary" : ""}" onclick="state.tipo='Arrendamento'; render();">Arrendamento</button>
-          <button class="btn-sm ${state.tipo === "Venda" ? "primary" : ""}" onclick="state.tipo='Venda'; render();">Venda</button>
-        </div>
-      </div>
-      <h2 class="section-title">Em Marketing &amp; Destaque</h2>
-      <div class="zone-pills" style="margin-bottom:14px;">
-        ${pubList.map((p) => `
-          <div class="card" style="flex:0 0 225px; margin:0; padding:12px;">
-            <span class="ad-tag">MARKETING · ${p.plano}</span>
-            <div class="prop-title">${p.title}</div>
-            <div class="prop-price">${fmtKz(p.preco)}</div>
-            <div class="prop-loc" style="margin-bottom:8px;">${p.bairro} · ${p.zone}</div>
-            <div class="prop-actions">
-              <button class="btn-sm" onclick="toggleLike('${p.id}', event)">${liked.includes(p.id) ? "💜" : "🤍"} ${p.gostos || 0}</button>
-              <button class="btn-sm primary" onclick="openWA('${p.whatsapp}', '${p.title}')">WhatsApp</button>
-            </div>
-          </div>
-        `).join("")}
-      </div>
-      <h2 class="section-title" style="margin-bottom:10px;">Casas Verificadas</h2>
-      <div class="props-grid">
-        ${filtered.map((p) => `
-          <article class="prop-card">
-            <img class="prop-thumb" src="${p.foto}" alt="${p.title}" />
-            <div class="prop-body">
-              <span class="badge-ok">✓ Verificada</span>
-              <div class="prop-title">${p.title}</div>
-              <div class="prop-price">${fmtKz(p.preco)}</div>
-              <div class="prop-loc">${p.bairro} · ${p.zone}</div>
-              <div class="prop-actions">
-                <button class="btn-sm" onclick="toggleLike('${p.id}', event)">${liked.includes(p.id) ? "💜" : "🤍"} ${p.gostos || 0}</button>
-                <button class="btn-sm primary" onclick="openWA('${p.whatsapp}', '${p.title}')">WA</button>
-              </div>
-            </div>
-          </article>
-        `).join("")}
-      </div>
-    </section>
-  `;
+<nav id="mainNav">
+ <button class="active" onclick="showPage('publicPage',this)">Início</button>
+ <button onclick="showPage('loginPage',this)">Entrar</button>
+ <button onclick="showPage('registerPage',this)">Criar conta</button>
+</nav>
+
+<main>
+<section id="publicPage">
+ <div class="card hero"><h1>Encontra a tua próxima casa no Huambo.</h1><p class="muted">Consulta anúncios, compara preços e contacta diretamente os proprietários.</p>
+  <div class="grid">
+   <div><label>Pesquisar imóvel ou bairro</label><input id="searchInput" placeholder="Ex.: apartamento, Benfica..." oninput="renderPublic()"></div>
+   <div><label>Localização</label><select id="areaFilter" onchange="renderPublic()"><option value="">Todas as zonas</option><option>Huambo Cidade</option><option>Caála</option><option>Lossambo</option><option>Halavala</option></select></div>
+   <div><label>Tipo de imóvel</label><select id="typeFilter" onchange="renderPublic()"><option value="">Todos</option><option>Casa</option><option>Apartamento</option><option>Quarto</option></select></div>
+  </div>
+ </div>
+ <div class="card"><div class="row"><div><h2>Imóveis disponíveis</h2><p class="muted small">Os anúncios aguardam verificação antes de aparecerem publicamente.</p></div><button class="btn secondary" onclick="showPage('loginPage')">Publicar imóvel</button></div><div id="publicProperties" class="property-grid"></div></div>
+</section>
+
+<section id="loginPage" class="hidden">
+ <div class="card" style="max-width:520px;margin:20px auto">
+  <h2>Entrar na plataforma</h2><p class="muted small">Acede com a tua conta. O painel apresentado depende do teu perfil autorizado.</p>
+  <label>Email</label><input id="loginEmail" type="email" placeholder="nome@email.com">
+  <label>Senha</label><input id="loginPassword" type="password" placeholder="A tua senha">
+  <button class="btn primary full" onclick="login()">ENTRAR</button><div id="loginError" class="error"></div>
+  <p class="small muted">Ainda não tens conta? <a href="#" onclick="showPage('registerPage');return false">Criar conta</a></p>
+  <p class="small muted">Para demonstração local: cliente@demo.ao / cliente123 · dono@demo.ao / dono123 · admin@demo.ao / admin123 · financeiro@demo.ao / fin123</p>
+ </div>
+</section>
+
+<section id="registerPage" class="hidden">
+ <div class="card" style="max-width:560px;margin:20px auto">
+  <h2>Criar conta</h2><p class="muted small">O registo desta demonstração é guardado apenas neste navegador.</p>
+  <label>Nome completo</label><input id="regName" placeholder="Nome completo">
+  <label>Email</label><input id="regEmail" type="email" placeholder="nome@email.com">
+  <label>Telefone / WhatsApp</label><input id="regPhone" placeholder="+244 9XX XXX XXX">
+  <label>Tipo de conta</label><select id="regRole"><option value="cliente">Cliente</option><option value="proprietario">Proprietário</option></select>
+  <label>Senha</label><input id="regPassword" type="password" minlength="6" placeholder="Mínimo de 6 caracteres">
+  <button class="btn primary full" onclick="register()">CRIAR CONTA</button><div id="registerMessage"></div>
+ </div>
+</section>
+
+<section id="clientPage" class="hidden">
+ <div class="card"><h2>Painel do Cliente</h2><p class="muted">Bem-vindo! Gere os teus imóveis favoritos e acompanha os teus contactos.</p>
+  <div class="grid"><div class="stat"><b id="clientFavCount">0</b><span>Favoritos</span></div><div class="stat"><b id="clientContactCount">0</b><span>Contactos feitos</span></div></div>
+  <h3>As minhas casas favoritas</h3><div id="clientFavorites" class="property-grid"></div>
+  <h3 style="margin-top:24px">Histórico de contactos</h3><div id="clientContacts"></div>
+ </div>
+</section>
+
+<section id="ownerPage" class="hidden">
+ <div class="card"><h2>Painel do Proprietário</h2><p class="muted">Publica imóveis e acompanha os teus anúncios.</p>
+  <div class="grid"><div class="stat"><b id="ownerTotal">0</b><span>Os meus anúncios</span></div><div class="stat"><b id="ownerLive">0</b><span>Publicados</span></div><div class="stat"><b id="ownerWaiting">0</b><span>Em análise</span></div></div>
+  <h3>Publicar novo imóvel</h3>
+  <div class="grid">
+   <div><label>Tipo de imóvel</label><select id="pType"><option>Casa</option><option>Apartamento</option><option>Quarto</option></select></div>
+   <div><label>Zona</label><select id="pArea"><option>Huambo Cidade</option><option>Caála</option><option>Lossambo</option><option>Halavala</option></select></div>
+   <div><label>Bairro / localização</label><input id="pNeighborhood" placeholder="Ex.: Benfica"></div>
+   <div><label>Preço mensal (Kz)</label><input id="pPrice" type="number" min="1" placeholder="150000"></div>
+   <div><label>Número de quartos</label><input id="pRooms" type="number" min="0" value="2"></div>
+   <div><label>Casas de banho</label><input id="pBaths" type="number" min="0" value="1"></div>
+  </div>
+  <label>Descrição</label><textarea id="pDescription" placeholder="Descreve as condições do imóvel..."></textarea>
+  <label>Fotografia (URL opcional)</label><input id="pImage" type="url" placeholder="https://...">
+  <div class="plan-grid">
+   <button class="plan selected" onclick="choosePlan(this,'Normal')">Normal<b>2.000 Kz</b>7 dias</button>
+   <button class="plan" onclick="choosePlan(this,'Destaque')">Destaque<b>4.000 Kz</b>14 dias</button>
+   <button class="plan" onclick="choosePlan(this,'Mensal')">Mensal<b>10.000 Kz</b>30 dias</button>
+  </div>
+  <button class="btn primary full" style="margin-top:14px" onclick="publishProperty()">ENVIAR PARA APROVAÇÃO</button><div id="ownerMessage"></div>
+  <h3 style="margin-top:25px">Os meus anúncios</h3><div id="ownerProperties"></div>
+ </div>
+</section>
+
+<section id="adminPage" class="hidden">
+ <div class="card"><h2>Painel do Administrador</h2><p class="muted">Gestão geral da plataforma e controlo de anúncios e contas.</p>
+  <div class="grid"><div class="stat"><b id="adminProperties">0</b><span>Total de imóveis</span></div><div class="stat"><b id="adminPending">0</b><span>Por aprovar</span></div><div class="stat"><b id="adminUsers">0</b><span>Utilizadores</span></div></div>
+  <h3>Anúncios pendentes</h3><div id="adminPendingList"></div>
+  <h3 style="margin-top:25px">Todos os anúncios</h3><div id="adminAllList"></div>
+  <h3 style="margin-top:25px">Contas registadas</h3><div id="adminUserList"></div>
+ </div>
+</section>
+
+<section id="financePage" class="hidden">
+ <div class="card"><h2>Painel Financeiro</h2><p class="muted">Registo demonstrativo de cobranças e receitas dos planos.</p>
+  <div class="grid"><div class="stat"><b id="financeRevenue">0 Kz</b><span>Receita registada</span></div><div class="stat"><b id="financePaid">0</b><span>Pagamentos confirmados</span></div><div class="stat"><b id="financeWaiting">0</b><span>Aguardam confirmação</span></div></div>
+  <h3>Pagamentos de anúncios</h3><div id="financeList"></div>
+  <p class="notice small">Os pagamentos não são processados nesta demonstração. Confirmações reais exigem integração com um prestador de pagamentos e comprovativos validados.</p>
+ </div>
+</section>
+</main>
+<footer>HUAMBO CASAS · Plataforma demonstrativa · Huambo, Angola</footer>
+</div>
+
+<script>
+// DEMONSTRAÇÃO: contas e dados são guardados no navegador.
+// Não utilizar estas credenciais nem este sistema local para segurança em produção.
+const DEMO_USERS=[
+ {id:'u-client',name:'Cliente Demonstração',email:'cliente@demo.ao',phone:'+244900000001',password:'cliente123',role:'cliente'},
+ {id:'u-owner',name:'Proprietário Demonstração',email:'dono@demo.ao',phone:'+244900000002',password:'dono123',role:'proprietario'},
+ {id:'u-admin',name:'Administrador',email:'admin@demo.ao',phone:'',password:'admin123',role:'admin'},
+ {id:'u-fin',name:'Financeiro',email:'financeiro@demo.ao',phone:'',password:'fin123',role:'financeiro'}
+];
+let users=JSON.parse(localStorage.getItem('hc_users')||'null')||DEMO_USERS;
+let properties=JSON.parse(localStorage.getItem('hc_properties')||'[]');
+let payments=JSON.parse(localStorage.getItem('hc_payments')||'[]');
+let contacts=JSON.parse(localStorage.getItem('hc_contacts')||'{}');
+let favorites=JSON.parse(localStorage.getItem('hc_favorites')||'{}');
+let currentUser=null, chosenPlan='Normal';
+const placeholder='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900';
+
+function persist(){
+ localStorage.setItem('hc_users',JSON.stringify(users));
+ localStorage.setItem('hc_properties',JSON.stringify(properties));
+ localStorage.setItem('hc_payments',JSON.stringify(payments));
+ localStorage.setItem('hc_contacts',JSON.stringify(contacts));
+ localStorage.setItem('hc_favorites',JSON.stringify(favorites));
 }
-function renderCentralidades() {
-  const cents = ["Centralidade da Caála", "Centralidade do Lossambo", "Centralidade Halavala"];
-  const items = loadData(DB_KEYS.props, []).filter((p) => p.status === "APROVADO" && p.zone === state.cent);
-  return `
-    <section class="screen">
-      <div class="card">
-        <h2 class="section-title">Centralidades</h2>
-        <div class="zone-pills">
-          ${cents.map((c) => `<button class="zone-pill ${state.cent === c ? "active" : ""}" onclick="state.cent='${c}'; render();">${c}</button>`).join("")}
-        </div>
-      </div>
-      ${items.length ? items.map((p) => `
-        <div class="card">
-          <span class="badge-ok">✓ Verificada</span>
-          <h3 class="section-title" style="margin-top:6px;">${p.title}</h3>
-          <p class="section-sub">${p.bairro} · ${fmtKz(p.preco)}</p>
-          <button class="btn-sm primary" onclick="openWA('${p.whatsapp}', '${p.title}')">Conversar no WhatsApp</button>
-        </div>
-      `).join("") : `<div class="card"><p class="section-sub" style="margin:0;">Sem imóveis verificados nesta centralidade no momento.</p></div>`}
-    </section>
-  `;
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showPage(id,btn){
+ document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
 }
-function renderPublish() {
-  if (state.draft) {
-    return `
-      <section class="screen">
-        <div class="card">
-          <h2 class="section-title">Transferência Express &amp; Comprovativo</h2>
-          <p class="section-sub">Plano: <strong>${state.draft.plano}</strong> · Ref: <strong>${state.draft.ref}</strong></p>
-          <a href="https://www.multicaixa.ao/pt/particulares/multicaixa-express" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:block; text-align:center; text-decoration:none; margin-bottom:12px;">Abrir Multicaixa Express</a>
-          <form onsubmit="finishPublish(event)">
-            <div class="form-group"><label class="form-label">Anexar comprovativo</label><input type="file" class="form-input" accept="image/*,application/pdf" required onchange="onProofPick(event)" /></div>
-            <button type="submit" class="btn-primary">SUBMETER PARA APROVAÇÃO</button>
-          </form>
-        </div>
-      </section>
-    `;
-  }
-  return `
-    <section class="screen">
-      <div class="card">
-        <h2 class="section-title">Publicar Casa / Destaque</h2>
-        <form onsubmit="startPayment(event)">
-          <div class="form-group"><label class="form-label">Título</label><input id="p-tit" class="form-input" required /></div>
-          <div class="form-group"><label class="form-label">Bairro / Bloco</label><input id="p-bai" class="form-input" required /></div>
-          <div class="form-group"><label class="form-label">Zona</label><select id="p-zon" class="form-select"><option>Huambo Cidade</option><option>Caála</option><option>Centralidade da Caála</option><option>Centralidade do Lossambo</option><option>Centralidade Halavala</option></select></div>
-          <div class="form-group"><label class="form-label">Tipo</label><select id="p-tip" class="form-select"><option>Arrendamento</option><option>Venda</option></select></div>
-          <div class="form-group"><label class="form-label">Preço (Kz)</label><input id="p-pre" type="number" class="form-input" required /></div>
-          <div class="form-group"><label class="form-label">Plano</label><select id="p-pla" class="form-select"><option value="Normal">Publicação Normal — 2.000 Kz</option><option value="Destaque" selected>Destaque — 4.000 Kz</option><option value="Mensal">Plano Mensal — 10.000 Kz</option></select></div>
-          <button type="submit" class="btn-primary">CONTINUAR PARA PAGAMENTO</button>
-        </form>
-      </div>
-    </section>
-  `;
+function login(){
+ const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+ const password=document.getElementById('loginPassword').value;
+ const user=users.find(u=>u.email.toLowerCase()===email&&u.password===password);
+ if(!user){document.getElementById('loginError').textContent='Email ou senha incorretos.';return;}
+ currentUser=user;document.getElementById('sessionLabel').textContent=user.name;
+ document.getElementById('logoutBtn').classList.remove('hidden');
+ document.getElementById('mainNav').classList.add('hidden');
+ const page={cliente:'clientPage',proprietario:'ownerPage',admin:'adminPage',financeiro:'financePage'}[user.role];
+ document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(page).classList.remove('hidden');
+ refreshPanels();
 }
-function startPayment(e) {
-  e.preventDefault();
-  const sess = loadData(DB_KEYS.session, {});
-  state.draft = {id:"h-"+Date.now(),title:document.getElementById("p-tit").value.trim(),bairro:document.getElementById("p-bai").value.trim(),zone:document.getElementById("p-zon").value,tipo:document.getElementById("p-tip").value,preco:Number(document.getElementById("p-pre").value),plano:document.getElementById("p-pla").value,pub:document.getElementById("p-pla").value!=="Normal",status:"PENDENTE",gostos:0,whatsapp:"244923000000",owner:sess.nome||"Anunciante",foto:SEED_PROPS[0].foto,ref:"HC-"+Math.floor(100000+Math.random()*900000)};
-  render();
+function logout(){
+ currentUser=null;document.getElementById('sessionLabel').textContent='Visitante';
+ document.getElementById('logoutBtn').classList.add('hidden');
+ document.getElementById('mainNav').classList.remove('hidden');
+ showPage('publicPage',document.querySelector('#mainNav button'));
 }
-function onProofPick(e){const f=e.target.files?.[0];state.comprovativo=f?f.name:""}
-function finishPublish(e){e.preventDefault();if(!state.draft||!state.comprovativo)return;const props=loadData(DB_KEYS.props,[]);props.unshift({...state.draft,comprovativo:state.comprovativo});saveData(DB_KEYS.props,props);state.draft=null;state.comprovativo="";state.screen="home";render();toast("Enviado para aprovação no Painel do Dono!")}
-function renderAdmin() {
-  if (!loadData(DB_KEYS.admin, false)) {
-    return `<section class="screen"><div class="card"><h2 class="section-title">Painel do Dono</h2><p class="section-sub">E-mail: dono@huambocasas.ao</p><form onsubmit="loginAdmin(event)"><div class="form-group"><label class="form-label">E-mail</label><input id="a-em" class="form-input" value="dono@huambocasas.ao" required /></div><div class="form-group"><label class="form-label">Senha</label><input id="a-pw" type="password" class="form-input" required /></div><button type="submit" class="btn-primary">ENTRAR NO PAINEL</button></form></div></section>`;
-  }
-  const props = loadData(DB_KEYS.props, []);const users = loadData(DB_KEYS.users, []);const stats = loadData(DB_KEYS.stats, {wa:48});const okList = props.filter((p)=>p.status==="APROVADO");const pendList = props.filter((p)=>p.status==="PENDENTE");const totalLikes = props.reduce((s,p)=>s+(p.gostos||0),0);
-  return `<section class="screen"><div class="card"><div class="brand-row"><h2 class="section-title">Painel do Dono</h2><button class="btn-sm" onclick="saveData(DB_KEYS.admin,false);render();">Sair</button></div><div class="metrics-grid" style="margin-top:12px"><div class="metric-box"><div class="metric-val">${okList.length}</div><div class="metric-lbl">Total Casas</div></div><div class="metric-box"><div class="metric-val">${stats.wa||0}</div><div class="metric-lbl">WhatsApp</div></div><div class="metric-box"><div class="metric-val">${pendList.length}</div><div class="metric-lbl">A Publicar</div></div><div class="metric-box"><div class="metric-val">${totalLikes}</div><div class="metric-lbl">Gostos</div></div><div class="metric-box"><div class="metric-val">${users.length}</div><div class="metric-lbl">Aderiram</div></div><div class="metric-box"><div class="metric-val">1</div><div class="metric-lbl">Online</div></div></div></div><div class="card"><h3 class="section-title">Pendentes &amp; Comprovativos</h3>${pendList.length?pendList.map((p)=>`<div class="pending-item"><strong>${p.title}</strong> · ${fmtKz(p.preco)}<div class="prop-loc" style="margin:4px 0 8px;">Ref: ${p.ref} · Anexo: ${p.comprovativo||"Sim"}</div><button class="btn-sm primary" onclick="decideProp('${p.id}',true)">Aprovar</button> <button class="btn-sm" onclick="decideProp('${p.id}',false)">Rejeitar</button></div>`).join(""):`<p class="section-sub" style="margin:0;">Sem submissões pendentes.</p>`}</div></section>`;
+function register(){
+ const name=document.getElementById('regName').value.trim(),email=document.getElementById('regEmail').value.trim().toLowerCase();
+ const phone=document.getElementById('regPhone').value.trim(),role=document.getElementById('regRole').value,password=document.getElementById('regPassword').value;
+ if(!name||!email||password.length<6){document.getElementById('registerMessage').innerHTML='<p class="error">Preenche os campos e usa uma senha com pelo menos 6 caracteres.</p>';return;}
+ if(users.some(u=>u.email.toLowerCase()===email)){document.getElementById('registerMessage').innerHTML='<p class="error">Este email já está registado.</p>';return;}
+ users.push({id:'u'+Date.now(),name,email,phone,password,role});persist();
+ document.getElementById('registerMessage').innerHTML='<div class="notice">Conta criada. Já podes entrar.</div>';
 }
-function loginAdmin(e){e.preventDefault();const em=document.getElementById("a-em").value.trim().toLowerCase();const pw=document.getElementById("a-pw").value;if(em===ADMIN_AUTH.email&&pw===ADMIN_AUTH.pass){saveData(DB_KEYS.admin,true);render();toast("Painel do Dono aberto.")}else{toast("Dados incorretos.")}}
-function decideProp(id,approve){let props=loadData(DB_KEYS.props,[]);if(approve){props=props.map((p)=>(p.id===id?{...p,status:"APROVADO"}:p));toast("Imóvel aprovado com ✓ Verificada!")}else{props=props.filter((p)=>p.id!==id);toast("Submissão rejeitada.")}saveData(DB_KEYS.props,props);render()}
-function render() {
-  const app = document.getElementById("app");
-  if (state.screen === "auth") {app.innerHTML = renderAuth();return;}
-  const body = state.screen === "centralidades" ? renderCentralidades() : state.screen === "publish" ? renderPublish() : state.screen === "admin" ? renderAdmin() : renderHome();
-  app.innerHTML = `
-    <header class="top-header">
-      <div class="brand-row"><div><div class="brand-title">HUAMBO <span>CASAS</span></div><div class="brand-motto">Só casa verificada. Sem burla.</div></div><button class="btn-sm" onclick="localStorage.removeItem(DB_KEYS.session); state.screen='auth'; render();">Sair</button></div>
-      <div class="zone-pills">${["Todas","Huambo Cidade","Caála","Centralidade"].map((z)=>`<button class="zone-pill ${state.zone===z?"active":""}" onclick="state.zone='${z}'; state.screen='home'; render();">${z}</button>`).join("")}</div>
-    </header>
-    ${body}
-    <nav class="bottom-nav">
-      <button class="nav-item ${state.screen==="home"?"active":""}" onclick="state.screen='home'; render();">🏠<span>Início</span></button>
-      <button class="nav-item ${state.screen==="centralidades"?"active":""}" onclick="state.screen='centralidades'; render();">🏢<span>Centrais</span></button>
-      <button class="nav-item ${state.screen==="publish"?"active":""}" onclick="state.screen='publish'; render();">➕<span>Publicar</span></button>
-      <button class="nav-item ${state.screen==="admin"?"active":""}" onclick="state.screen='admin'; render();">🛡️<span>Painel</span></button>
-      <button class="nav-item" onclick="toast('Huambo Casas · Sem burla.')">ℹ️<span>Info</span></button>
-    </nav>
-  `;
+function renderPublic(){
+ const q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+ const area=document.getElementById('areaFilter')?.value||'',type=document.getElementById('typeFilter')?.value||'';
+ const list=properties.filter(p=>p.status==='aprovado'&&(!area||p.area===area)&&(!type||p.type===type)&&(`${p.type} ${p.area} ${p.neighborhood} ${p.description}`).toLowerCase().includes(q));
+ document.getElementById('publicProperties').innerHTML=list.length?list.map(propertyCard).join(''):'<div class="empty">Ainda não há imóveis aprovados para esta pesquisa.</div>';
 }
-function initApp(){if(!localStorage.getItem(DB_KEYS.props))saveData(DB_KEYS.props,SEED_PROPS);if(!localStorage.getItem(DB_KEYS.users))saveData(DB_KEYS.users,[]);if(!localStorage.getItem(DB_KEYS.likes))saveData(DB_KEYS.likes,[]);if(!localStorage.getItem(DB_KEYS.stats))saveData(DB_KEYS.stats,{wa:48});const s=loadData(DB_KEYS.session,null);if(s)state.screen="home";render()}
-initApp();
+function propertyCard(p){
+ const fav=currentUser&&(favorites[currentUser.id]||[]).includes(p.id);
+ return `<article class="property"><img src="${safe(p.image||placeholder)}" alt="Fotografia do imóvel"><div class="property-body"><span class="badge">✓ Verificado</span><h3>${safe(p.type)} · ${safe(p.neighborhood)}</h3><p class="small muted">📍 ${safe(p.area)} · ${p.rooms} quartos · ${p.baths} WC</p><div class="price">${Number(p.price).toLocaleString('pt-PT')} Kz/mês</div><p class="small muted">${safe(p.description)}</p><div class="actions"><button class="btn primary" onclick="contactOwner('${p.id}')">WhatsApp</button><button class="btn secondary" onclick="toggleFavorite('${p.id}')">${fav?'♥ Guardado':'♡ Guardar'}</button></div></div></article>`;
+}
+function contactOwner(id){
+ const p=properties.find(x=>x.id===id);if(!p)return;
+ if(!currentUser){alert('Entra na tua conta para registar o contacto.');showPage('loginPage');return;}
+ contacts[currentUser.id]=contacts[currentUser.id]||[];contacts[currentUser.id].push({propertyId:id,date:new Date().toLocaleString('pt-PT')});persist();
+ const phone=(p.phone||'').replace(/\D/g,'');
+ if(phone.length<9){alert('O proprietário ainda não indicou um número válido.');return;}
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('Olá! Tenho interesse no imóvel '+p.type+' em '+p.neighborhood+'.'),'_blank');
+ refreshPanels();
+}
+function toggleFavorite(id){
+ if(!currentUser){alert('Entra na tua conta para guardar favoritos.');showPage('loginPage');return;}
+ favorites[currentUser.id]=favorites[currentUser.id]||[];
+ const a=favorites[currentUser.id];favorites[currentUser.id]=a.includes(id)?a.filter(x=>x!==id):[...a,id];persist();renderPublic();refreshPanels();
+}
+function choosePlan(btn,plan){chosenPlan=plan;document.querySelectorAll('.plan').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');}
+function publishProperty(){
+ if(!currentUser||currentUser.role!=='proprietario'){alert('Entra com uma conta de proprietário.');return;}
+ const neighborhood=document.getElementById('pNeighborhood').value.trim(),price=Number(document.getElementById('pPrice').value);
+ if(!neighborhood||!price||price<=0){alert('Preenche a localização e um preço válido.');return;}
+ const p={id:'p'+Date.now(),ownerId:currentUser.id,ownerName:currentUser.name,phone:currentUser.phone,type:document.getElementById('pType').value,area:document.getElementById('pArea').value,neighborhood,price,rooms:Number(document.getElementById('pRooms').value)||0,baths:Number(document.getElementById('pBaths').value)||0,description:document.getElementById('pDescription').value,image:document.getElementById('pImage').value,plan:chosenPlan,status:'pendente',created:new Date().toISOString()};
+ properties.push(p);payments.push({id:'pay'+Date.now(),propertyId:p.id,ownerId:currentUser.id,plan:chosenPlan,amount:{Normal:2000,Destaque:4000,Mensal:10000}[chosenPlan],status:'pendente',date:new Date().toLocaleDateString('pt-PT')});persist();
+ document.getElementById('ownerMessage').innerHTML='<div class="notice">Anúncio enviado para análise. O pagamento do plano está pendente de confirmação.</div>';
+ ['pNeighborhood','pPrice','pDescription','pImage'].forEach(id=>document.getElementById(id).value='');refreshPanels();
+}
+function refreshPanels(){if(!currentUser)return;if(currentUser.role==='cliente')renderClient();if(currentUser.role==='proprietario')renderOwner();if(currentUser.role==='admin')renderAdmin();if(currentUser.role==='financeiro')renderFinance();renderPublic();}
+function renderClient(){
+ const fav=(favorites[currentUser.id]||[]).map(id=>properties.find(p=>p.id===id&&p.status==='aprovado')).filter(Boolean);
+ const c=contacts[currentUser.id]||[];
+ document.getElementById('clientFavCount').textContent=fav.length;document.getElementById('clientContactCount').textContent=c.length;
+ document.getElementById('clientFavorites').innerHTML=fav.length?fav.map(propertyCard).join(''):'<div class="empty">Ainda não guardaste imóveis.</div>';
+ document.getElementById('clientContacts').innerHTML=c.length?c.slice().reverse().map(x=>{const p=properties.find(y=>y.id===x.propertyId);return `<p class="small">${safe(p?p.type+' · '+p.neighborhood:'Imóvel removido')} — ${safe(x.date)}</p>`}).join(''):'<p class="muted small">Ainda não fizeste contactos.</p>';
+}
+function renderOwner(){
+ const mine=properties.filter(p=>p.ownerId===currentUser.id),live=mine.filter(p=>p.status==='aprovado'),wait=mine.filter(p=>p.status==='pendente');
+ document.getElementById('ownerTotal').textContent=mine.length;document.getElementById('ownerLive').textContent=live.length;document.getElementById('ownerWaiting').textContent=wait.length;
+ document.getElementById('ownerProperties').innerHTML=mine.length?mine.map(p=>`<div class="card"><span class="badge ${p.status==='pendente'?'pending':''}">${p.status==='aprovado'?'PUBLICADO':p.status.toUpperCase()}</span><h3>${safe(p.type)} · ${safe(p.neighborhood)}</h3><p>${Number(p.price).toLocaleString('pt-PT')} Kz/mês · Plano ${safe(p.plan)}</p><button class="btn secondary" onclick="editOwn('${p.id}')">Editar preço</button> <button class="btn danger" onclick="deleteOwn('${p.id}')">Apagar</button></div>`).join(''):'<div class="empty">Ainda não publicaste imóveis.</div>';
+}
+function editOwn(id){const p=properties.find(x=>x.id===id&&x.ownerId===currentUser.id);if(!p)return;const v=prompt('Novo preço em Kz',p.price);if(v===null)return;if(!Number(v)||Number(v)<1){alert('Preço inválido.');return;}p.price=Number(v);persist();renderOwner();}
+function deleteOwn(id){if(!confirm('Apagar este anúncio?'))return;properties=properties.filter(p=>p.id!==id||p.ownerId!==currentUser.id);persist();renderOwner();renderPublic();}
+function renderAdmin(){
+ const pend=properties.filter(p=>p.status==='pendente');
+ document.getElementById('adminProperties').textContent=properties.length;document.getElementById('adminPending').textContent=pend.length;document.getElementById('adminUsers').textContent=users.length;
+ document.getElementById('adminPendingList').innerHTML=pend.length?pend.map(p=>`<div class="card"><span class="badge pending">PENDENTE</span><h3>${safe(p.type)} · ${safe(p.neighborhood)}</h3><p>${safe(p.ownerName)} · ${safe(p.area)} · ${Number(p.price).toLocaleString('pt-PT')} Kz</p><div class="actions"><button class="btn primary" onclick="moderate('${p.id}','aprovado')">Aprovar</button><button class="btn danger" onclick="moderate('${p.id}','rejeitado')">Rejeitar</button></div></div>`).join(''):'<div class="empty">Não existem anúncios pendentes.</div>';
+ document.getElementById('adminAllList').innerHTML=properties.length?properties.map(p=>`<p class="small">${safe(p.type)} · ${safe(p.neighborhood)} — ${safe(p.status)} <button class="btn danger" onclick="adminDelete('${p.id}')">Apagar</button></p>`).join(''):'<p class="muted">Sem anúncios.</p>';
+ document.getElementById('adminUserList').innerHTML='<div class="table-wrap"><table><tr><th>Nome</th><th>Email</th><th>Perfil</th></tr>'+users.map(u=>`<tr><td>${safe(u.name)}</td><td>${safe(u.email)}</td><td>${safe(u.role)}</td></tr>`).join('')+'</table></div>';
+}
+function moderate(id,status){const p=properties.find(x=>x.id===id);if(p)p.status=status;persist();renderAdmin();renderPublic();}
+function adminDelete(id){if(!confirm('Eliminar anúncio permanentemente?'))return;properties=properties.filter(p=>p.id!==id);persist();renderAdmin();renderPublic();}
+function renderFinance(){
+ const paid=payments.filter(p=>p.status==='pago'),waiting=payments.filter(p=>p.status==='pendente'),sum=paid.reduce((a,p)=>a+p.amount,0);
+ document.getElementById('financeRevenue').textContent=sum.toLocaleString('pt-PT')+' Kz';document.getElementById('financePaid').textContent=paid.length;document.getElementById('financeWaiting').textContent=waiting.length;
+ document.getElementById('financeList').innerHTML=payments.length?payments.map(p=>{const prop=properties.find(x=>x.id===p.propertyId);return `<div class="card"><h3>${safe(prop?prop.neighborhood:'Anúncio removido')} · ${safe(p.plan)}</h3><p>${p.amount.toLocaleString('pt-PT')} Kz · ${safe(p.date)}</p><span class="badge ${p.status==='pendente'?'pending':''}">${p.status.toUpperCase()}</span>${p.status==='pendente'?`<button class="btn primary" onclick="confirmPayment('${p.id}')">Confirmar pagamento</button>`:''}</div>`}).join(''):'<div class="empty">Ainda não existem pagamentos registados.</div>';
+}
+function confirmPayment(id){const p=payments.find(x=>x.id===id);if(!p)return;if(!confirm('Confirmaste o recebimento fora da aplicação?'))return;p.status='pago';persist();renderFinance();}
+renderPublic();
 </script>
 </body>
 </html>
