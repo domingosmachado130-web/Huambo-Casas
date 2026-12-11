@@ -669,7 +669,7 @@
 
             <div class="form-group">
               <label class="form-label" for="pub-zone">Zona / Centralidade</label>
-              <select id="pub-zone" class="form-select">
+              <select id="pub-zone" class="form-select" onchange="populateNeighborhoodSelect('pub-zone', 'pub-neighborhood-select', false)">
                 <option value="Huambo Cidade">Huambo Cidade</option>
                 <option value="Caála">Caála</option>
                 <option value="Centralidade da Caála">Centralidade da Caála</option>
@@ -679,8 +679,9 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="pub-neighborhood">Bairro / Bloco</label>
-              <input id="pub-neighborhood" type="text" class="form-input" placeholder="Ex: Benfica, São João, CRC..." required />
+              <label class="form-label" for="pub-neighborhood-select">Bairro / Comuna / Quadra</label>
+              <select id="pub-neighborhood-select" class="form-select" onchange="toggleCustomNeighborhoodInput()" required></select>
+              <input id="pub-neighborhood-custom" type="text" class="form-input hidden" style="margin-top:8px;" placeholder="Escreva o nome do bairro ou bloco..." />
             </div>
 
             <div class="form-group">
@@ -868,7 +869,7 @@
 
         <div class="form-group">
           <label class="form-label" for="filter-zone">Zona / Centralidade</label>
-          <select id="filter-zone" class="form-select">
+          <select id="filter-zone" class="form-select" onchange="populateNeighborhoodSelect('filter-zone', 'filter-neighborhood', true)">
             <option value="Todas">Todas as zonas</option>
             <option value="Huambo Cidade">Huambo Cidade</option>
             <option value="Caála">Caála</option>
@@ -879,16 +880,8 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="filter-neighborhood">Bairro</label>
-          <select id="filter-neighborhood" class="form-select">
-            <option value="">Todos os bairros</option>
-            <option value="Benfica">Benfica</option>
-            <option value="São João">São João</option>
-            <option value="Fátima">Fátima</option>
-            <option value="CRC">CRC</option>
-            <option value="São Paulo">São Paulo</option>
-            <option value="Lenha">Lenha</option>
-          </select>
+          <label class="form-label" for="filter-neighborhood">Bairro / Comuna / Quadra</label>
+          <select id="filter-neighborhood" class="form-select"></select>
         </div>
 
         <div class="form-group">
@@ -942,10 +935,52 @@
       adminLock: "hc_admin_lock_v1"
     };
 
-    // Substitua ADMIN_PASSWORD_HASH pelo SHA-256 da senha escolhida por si
-    const ADMIN_CONFIG = {
-      login: "dono@huambocasas.ao",
-      passwordHash: "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
+    // Credenciais do dono ocultas por hash SHA-256
+    const ADMIN_AUTH_HASHES = {
+      loginHash: "c3641a1aa1f338607bc2090524906e837cd9ae39fa6a01a666a9a6370f6fc04f",
+      passwordHash: "a10c54046cf6b27478fd263a9745d8ab05f3d85d63008ef14138a731c0969e8e"
+    };
+
+    const NEIGHBORHOODS_BY_ZONE = {
+      "Huambo Cidade": [
+        "Académico", "Benfica", "Bom Pastor", "Cacilhas", "Cacilhas Norte",
+        "Cacilhas Sul", "Calomanda", "Camussamba", "Canata", "Canhe",
+        "Capango", "Chipipa (Comuna)", "Chiva", "Cidade Alta", "Cidade Baixa",
+        "Comandante Bula", "Comandante Cowboy", "Cruzeiro", "Elavoco",
+        "Esperança", "Estação", "Fátima", "Fazenda", "Kalima (Comuna)",
+        "Kasseque I", "Kasseque II", "Kasseque III", "Kilombo", "Lufefena",
+        "Macolocolo", "Mineira", "Munda", "Nossa Senhora da Graça", "Pombal",
+        "Quissala", "Santa Iria", "Santa Teresa", "Santo António", "São Bento",
+        "São João", "São José", "São Luís", "São Pedro", "Sassonde I",
+        "Sassonde II", "Tchavola", "Vila Graça"
+      ],
+      "Caála": [
+        "Sede / Centro da Caála", "Bairro Azul", "Bairro Novo", "Bairro Popular",
+        "Benfica da Caála", "Cacilhas da Caála", "Calenga (Comuna)", "Camilunga",
+        "Candumbo", "Cantão", "Catata (Comuna)", "CRC", "Cuíma (Comuna)",
+        "Ecunha", "Estação da Caála", "Kambinda", "Kanjala", "Kapilongo",
+        "Kassoco", "Lenha", "Lomanda", "Mbave", "Ngove", "Sambo",
+        "São José da Caála", "São Paulo", "Tchinhama", "Vila Nova"
+      ],
+      "Centralidade da Caála": [
+        "Quadra 1", "Quadra 2", "Quadra 3", "Quadra 4", "Quadra 5",
+        "Quadra 6", "Quadra 7", "Quadra 8", "Quadra 9", "Quadra 10",
+        "Quadra 11", "Quadra 12", "Quadra 13", "Quadra 14", "Quadra 15",
+        "Quadra 16", "Quadra 17", "Quadra 18", "Quadra 19", "Quadra 20",
+        "Bloco 1", "Bloco 2", "Bloco 3", "Bloco 4", "Bloco 5"
+      ],
+      "Centralidade do Lossambo": [
+        "Quadra 1", "Quadra 2", "Quadra 3", "Quadra 4", "Quadra 5",
+        "Quadra 6", "Quadra 7", "Quadra 8", "Quadra 9", "Quadra 10",
+        "Quadra 11", "Quadra 12", "Quadra 13", "Quadra 14", "Quadra 15",
+        "Bloco A", "Bloco B", "Bloco C", "Bloco D", "Bloco E", "Bloco F"
+      ],
+      "Centralidade Halavala": [
+        "Quadra 1", "Quadra 2", "Quadra 3", "Quadra 4", "Quadra 5",
+        "Quadra 6", "Quadra 7", "Quadra 8", "Quadra 9", "Quadra 10",
+        "Quadra 11", "Quadra 12", "Bloco 1", "Bloco 2", "Bloco 3",
+        "Bloco 4", "Bloco 5", "Bloco 6"
+      ]
     };
 
     const DEFAULT_PROPERTIES = [
@@ -974,7 +1009,7 @@
         owner: "Gestão Centralidades",
         whatsapp: "244923000222",
         zone: "Centralidade da Caála",
-        neighborhood: "Bloco 5 · Ap. 12",
+        neighborhood: "Quadra 11",
         type: "Arrendamento",
         price: 120000,
         plan: "Mensal",
@@ -1046,6 +1081,37 @@
 
     function writeJSON(key, value) {
       localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function populateNeighborhoodSelect(zoneSelectId, targetSelectId, isFilter) {
+      const zoneVal = document.getElementById(zoneSelectId)?.value || "Todas";
+      const target = document.getElementById(targetSelectId);
+      if (!target) return;
+
+      let list = [];
+      if (zoneVal === "Todas") {
+        list = Array.from(new Set(Object.values(NEIGHBORHOODS_BY_ZONE).flat())).sort((a, b) => a.localeCompare(b, "pt"));
+      } else {
+        list = [...(NEIGHBORHOODS_BY_ZONE[zoneVal] || [])].sort((a, b) => a.localeCompare(b, "pt"));
+      }
+
+      if (isFilter) {
+        target.innerHTML = `<option value="">Todos os bairros / comunas / quadras</option>` +
+          list.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
+      } else {
+        target.innerHTML = list.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("") +
+          `<option value="__OUTRO__">Outro bairro / bloco...</option>`;
+        toggleCustomNeighborhoodInput();
+      }
+    }
+
+    function toggleCustomNeighborhoodInput() {
+      const sel = document.getElementById("pub-neighborhood-select");
+      const customInp = document.getElementById("pub-neighborhood-custom");
+      if (!sel || !customInp) return;
+      const isOther = sel.value === "__OUTRO__";
+      customInp.classList.toggle("hidden", !isOther);
+      customInp.required = isOther;
     }
 
     function ensureSeedData() {
@@ -1202,6 +1268,7 @@
 
       if (screenName === "home") renderHomeFeed();
       if (screenName === "centralidades") renderCentralidades();
+      if (screenName === "publish") populateNeighborhoodSelect("pub-zone", "pub-neighborhood-select", false);
       if (screenName === "favorites") renderFavorites();
       if (screenName === "admin") renderAdminPanel();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1446,6 +1513,11 @@
 
     function goToPaymentStep(event) {
       event.preventDefault();
+      const selNeigh = document.getElementById("pub-neighborhood-select").value;
+      const finalNeigh = selNeigh === "__OUTRO__"
+        ? document.getElementById("pub-neighborhood-custom").value.trim()
+        : selNeigh;
+
       const refCode = "REF: HC-" + Math.floor(100000 + Math.random() * 900000);
       draftProperty = {
         id: "prop-" + Date.now(),
@@ -1453,7 +1525,7 @@
         owner: document.getElementById("pub-owner").value.trim(),
         whatsapp: document.getElementById("pub-whatsapp").value.trim(),
         zone: document.getElementById("pub-zone").value,
-        neighborhood: document.getElementById("pub-neighborhood").value.trim(),
+        neighborhood: finalNeigh || "Centro",
         type: document.getElementById("pub-type").value,
         price: Number(document.getElementById("pub-price").value),
         desc: document.getElementById("pub-desc").value.trim(),
@@ -1470,7 +1542,7 @@
 
       document.getElementById("payment-summary-box").innerHTML = `
         <div><strong>Plano:</strong> ${escapeHTML(draftProperty.plan)} (${formatKz(draftProperty.planPrice)} · ${Number(draftProperty.planDays)} dias)</div>
-        <div style="margin-top:4px;"><strong>Imóvel:</strong> ${escapeHTML(draftProperty.title)} · ${formatKz(draftProperty.price)}</div>
+        <div style="margin-top:4px;"><strong>Imóvel:</strong> ${escapeHTML(draftProperty.title)} · ${escapeHTML(draftProperty.neighborhood)} (${escapeHTML(draftProperty.zone)}) · ${formatKz(draftProperty.price)}</div>
       `;
       document.getElementById("payment-ref-code").textContent = refCode;
 
@@ -1516,6 +1588,7 @@
       draftPhotos = [];
       draftProof = { name: "", dataUrl: "" };
       document.getElementById("publish-form").reset();
+      populateNeighborhoodSelect("pub-zone", "pub-neighborhood-select", false);
       document.getElementById("proof-form").reset();
       document.getElementById("pub-photo-preview").innerHTML = "";
       document.getElementById("proof-preview-box").innerHTML = "";
@@ -1577,11 +1650,12 @@
         return;
       }
 
-      const login = document.getElementById("admin-user-input").value.trim().toLowerCase();
-      const pass = document.getElementById("admin-pass-input").value;
-      const inputHash = await sha256Hex(pass);
+      const loginInput = document.getElementById("admin-user-input").value.trim().toLowerCase();
+      const passInput = document.getElementById("admin-pass-input").value;
+      const loginHash = await sha256Hex(loginInput);
+      const passHash = await sha256Hex(passInput);
 
-      if (login === ADMIN_CONFIG.login && inputHash === ADMIN_CONFIG.passwordHash) {
+      if (loginHash === ADMIN_AUTH_HASHES.loginHash && passHash === ADMIN_AUTH_HASHES.passwordHash) {
         writeJSON(STORAGE_KEYS.adminLock, { fails: 0, lockedUntil: 0 });
         sessionStorage.setItem(STORAGE_KEYS.adminAuth, "ok");
         closeAdminGate();
@@ -1651,7 +1725,7 @@
                 <span class="badge-verified">✓ Verificada</span>
               </div>
               <div style="font-size:0.8rem; color:var(--text-sub); margin:4px 0 8px;">
-                ${escapeHTML(p.neighborhood)} · ${formatKz(p.price)} · 💜 ${Number(p.likes || 0)} gostos
+                ${escapeHTML(p.neighborhood)} · ${escapeHTML(p.zone)} · ${formatKz(p.price)} · 💜 ${Number(p.likes || 0)} gostos
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn-sm" onclick="toggleMarketingFlag('${escapeHTML(p.id)}')">
@@ -1729,6 +1803,7 @@
 
     function openFilterModal() {
       document.getElementById("filter-zone").value = filters.zone;
+      populateNeighborhoodSelect("filter-zone", "filter-neighborhood", true);
       document.getElementById("filter-neighborhood").value = filters.neighborhood;
       document.getElementById("filter-max-price").value = filters.maxPrice;
       document.getElementById("filter-modal").classList.remove("hidden");
@@ -1761,6 +1836,8 @@
     }
 
     ensureSeedData();
+    populateNeighborhoodSelect("pub-zone", "pub-neighborhood-select", false);
+    populateNeighborhoodSelect("filter-zone", "filter-neighborhood", true);
     if (getActiveSession()) {
       enterAppShell();
     }
