@@ -52,7 +52,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-s
 <div class="app-shell"><div id="app"></div><div id="toast-box" class="toast hidden"></div></div>
 <script>
 const DB_KEYS={props:"hc_props_v2",users:"hc_users_v2",session:"hc_session_v2",likes:"hc_likes_v2",stats:"hc_stats_v2",admin:"hc_admin_v2"};
-const ADMIN_AUTH={email:"dono@huambocasas.ao",pass:"HuamboDono2026"};
+const ADMIN_AUTH={email:"domingosmachado130@gmail.com",pass:"Ausenda130#"};
 const SEED_PROPS=[
 {id:"prop-1",title:"Casa T3 com quintal vedado",bairro:"Benfica",zone:"Huambo Cidade",tipo:"Arrendamento",preco:150000,plano:"Destaque",pub:true,status:"APROVADO",gostos:24,whatsapp:"244923000111",foto:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=70",ref:"HC-SEED-101"},
 {id:"prop-2",title:"Apartamento T2 · Quadra 11",bairro:"Bloco 5 · Ap. 12",zone:"Centralidade da Caála",tipo:"Arrendamento",preco:120000,plano:"Mensal",pub:true,status:"APROVADO",gostos:31,whatsapp:"244923000222",foto:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=70",ref:"HC-SEED-102"},
