@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HUAMBO CASAS — Só casa verificada. Sem burla.</title>
+  <title>Huambo casas</title>
   <style>
     :root {
       --bg-main: #0D0E24;
@@ -456,8 +456,7 @@
       <div class="top-header" style="position: static; border-radius: var(--radius-lg); margin-bottom: 14px;">
         <div class="brand-row">
           <div>
-            <div class="brand-title">HUAMBO <span>CASAS</span></div>
-            <div class="brand-motto">Só casa verificada. Sem burla.</div>
+            <div class="brand-title">Huambo casas</div>
           </div>
           <div class="icon-btn" title="Acesso Seguro">🛡️</div>
         </div>
@@ -474,7 +473,7 @@
           <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthMode('register')">Criar Conta</button>
         </div>
 
-        <h1 id="auth-heading" class="section-title" style="font-size: 1.2rem;">Bem-vindo ao Huambo Casas</h1>
+        <h1 id="auth-heading" class="section-title" style="font-size: 1.2rem;">Bem-vindo ao Huambo casas</h1>
         <p id="auth-subtext" class="section-sub">
           Entre ou crie conta com e-mail ou número de telefone para ver casas verificadas.
         </p>
@@ -522,7 +521,7 @@
         </button>
       </div>
 
-      <div class="app-footer-note">Huambo Casas · Só casa verificada. Sem burla.</div>
+      <div class="app-footer-note">Huambo casas</div>
     </section>
 
     <!-- APLICAÇÃO PRINCIPAL -->
@@ -530,8 +529,7 @@
       <header class="top-header">
         <div class="brand-row">
           <div>
-            <div class="brand-title">HUAMBO <span>CASAS</span></div>
-            <div class="brand-motto">Só casa verificada. Sem burla.</div>
+            <div class="brand-title">Huambo casas</div>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="icon-btn" title="Filtros" onclick="openFilterModal()">🎛️</button>
@@ -760,7 +758,7 @@
       <section id="screen-favorites" class="screen hidden">
         <div class="card">
           <h2 class="section-title">A minha conta e favoritos</h2>
-          <p id="account-summary-text" class="section-sub">Sessão ativa no Huambo Casas</p>
+          <p id="account-summary-text" class="section-sub">Sessão ativa no Huambo casas</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-sm primary" onclick="navigateTo('publish')">+ Publicar casa</button>
             <button type="button" class="btn-sm" onclick="openAdminGate()">🛡️ Painel do Dono</button>
@@ -778,7 +776,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <div>
               <h2 class="section-title">Painel do Dono</h2>
-              <p class="section-sub" style="margin-bottom:0;">Huambo Casas · Só casa verificada. Sem burla.</p>
+              <p class="section-sub" style="margin-bottom:0;">Huambo casas</p>
             </div>
             <button type="button" class="btn-sm" onclick="lockAdminPanel()">Bloquear</button>
           </div>
@@ -987,7 +985,7 @@
       {
         id: "prop-1",
         title: "Casa T3 com quintal vedado",
-        owner: "Equipa Huambo Casas",
+        owner: "Equipa Huambo casas",
         whatsapp: "244923000111",
         zone: "Huambo Cidade",
         neighborhood: "Benfica",
@@ -1157,8 +1155,8 @@
       document.getElementById("tab-register").classList.toggle("active", isReg);
       document.getElementById("register-name-group").classList.toggle("hidden", !isReg);
       document.getElementById("auth-heading").textContent = isReg
-        ? "Criar conta no Huambo Casas"
-        : "Bem-vindo ao Huambo Casas";
+        ? "Criar conta no Huambo casas"
+        : "Bem-vindo ao Huambo casas";
       document.getElementById("auth-subtext").textContent = isReg
         ? "Registe-se com o seu e-mail ou número de telefone para interagir e publicar."
         : "Entre ou crie conta com e-mail ou número de telefone para ver casas verificadas.";
@@ -1335,7 +1333,7 @@
       stats.whatsappClicks = (stats.whatsappClicks || 0) + 1;
       writeJSON(STORAGE_KEYS.stats, stats);
       const clean = String(phone || "244923000000").replace(/\D/g, "");
-      const text = encodeURIComponent(`Olá, vi "${title}" no HUAMBO CASAS e quero informações.`);
+      const text = encodeURIComponent(`Olá, vi "${title}" no Huambo casas e quero informações.`);
       window.open(`https://wa.me/${clean}?text=${text}`, "_blank", "noopener,noreferrer");
     }
 
@@ -1434,7 +1432,7 @@
               <div class="prop-price" style="font-size:1.05rem; margin-bottom:10px;">
                 ${formatKz(p.price)}${p.type === "Arrendamento" ? "/mês" : ""}
               </div>
-              <p class="section-sub">${escapeHTML(p.desc || "Imóvel verificado no Huambo Casas.")}</p>
+              <p class="section-sub">${escapeHTML(p.desc || "Imóvel verificado no Huambo casas.")}</p>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn-sm primary" onclick="event.stopPropagation(); registerWhatsappClick('${escapeHTML(p.whatsapp)}', '${escapeHTML(p.title)}')">
                   Conversar no WhatsApp
