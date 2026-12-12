@@ -2,7 +2,7 @@
 <html lang="pt-AO">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Huambo casas — Só casa verificada. Sem burla.</title>
   <style>
     :root {
@@ -65,12 +65,11 @@
 
     .top-header {
       padding: 16px 16px 12px;
-      background: rgba(11, 14, 29, 0.96);
+      background: #0B0E1D;
       border-bottom: 1px solid var(--border-card);
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(10px);
     }
 
     .brand-row {
@@ -137,8 +136,7 @@
       white-space: nowrap;
     }
 
-    .zone-pill.active,
-    .zone-pill:hover {
+    .zone-pill.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #FFFFFF;
@@ -209,20 +207,20 @@
     .form-select:focus,
     .form-textarea:focus {
       border-color: var(--border-accent);
-      box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.2);
     }
 
     .toggle-pass {
       position: absolute;
-      right: 10px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-input);
+      right: 8px;
+      background: var(--primary);
+      border: none;
       border-radius: 7px;
-      color: var(--text-main);
+      color: #FFFFFF;
       cursor: pointer;
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 5px 10px;
+      z-index: 5;
     }
 
     .auth-meta-row {
@@ -259,18 +257,21 @@
 
     .btn-primary {
       width: 100%;
-      padding: 12px 15px;
+      padding: 13px 15px;
       border: none;
       border-radius: var(--radius-md);
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
+      display: block;
+      text-align: center;
     }
 
-    .btn-primary:hover {
+    .btn-primary:active {
       background: var(--primary-hover);
+      transform: scale(0.99);
     }
 
     .btn-secondary {
@@ -283,6 +284,8 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
+      display: block;
+      text-align: center;
     }
 
     .btn-sm {
@@ -326,19 +329,30 @@
     }
 
     .auth-tab {
-      padding: 9px;
+      padding: 10px;
       border: none;
       border-radius: var(--radius-sm);
       background: transparent;
       color: var(--text-sub);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
     .auth-tab.active {
       background: var(--primary);
       color: #FFFFFF;
+    }
+
+    .error-banner {
+      background: var(--danger-bg);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: var(--danger-text);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
     .ad-banner {
@@ -674,7 +688,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.78);
+      background: rgba(5, 8, 18, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -700,13 +714,12 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(11, 14, 29, 0.98);
+      background: #0B0E1D;
       border-top: 1px solid var(--border-card);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 7px 4px 9px;
       z-index: 40;
-      backdrop-filter: blur(10px);
     }
 
     .nav-item {
@@ -766,8 +779,8 @@
 
       <div class="card">
         <div class="auth-tabs">
-          <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthMode('login')">Entrar</button>
-          <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthMode('register')">Criar Conta</button>
+          <button type="button" id="tab-login" class="auth-tab active">Entrar</button>
+          <button type="button" id="tab-register" class="auth-tab">Criar Conta</button>
         </div>
 
         <h1 id="auth-heading" class="section-title" style="font-size: 1.15rem;">Bem-vindo ao Huambo casas</h1>
@@ -775,7 +788,9 @@
           Entre ou crie conta com e-mail ou número de telefone para ver casas verificadas.
         </p>
 
-        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div id="auth-error-msg" class="error-banner hidden"></div>
+
+        <form id="auth-form">
           <div id="register-name-group" class="form-group hidden">
             <label class="form-label" for="auth-name">Nome completo</label>
             <input id="auth-name" type="text" class="form-input" placeholder="Ex: António Manuel" />
@@ -789,8 +804,8 @@
           <div class="form-group">
             <label class="form-label" for="auth-password">Senha</label>
             <div class="input-wrap">
-              <input id="auth-password" type="password" class="form-input" placeholder="••••••••" style="padding-right: 76px;" />
-              <button type="button" class="toggle-pass" onclick="toggleInputVisibility('auth-password', this)">Mostrar</button>
+              <input id="auth-password" type="password" class="form-input" placeholder="••••••••" style="padding-right: 84px;" />
+              <button type="button" id="toggle-auth-pass-btn" class="toggle-pass">Mostrar</button>
             </div>
           </div>
 
@@ -799,10 +814,16 @@
               <input id="auth-remember" type="checkbox" checked />
               <span>Lembrar-me neste telemóvel</span>
             </label>
-            <button type="button" class="link-btn" onclick="quickGuestAccess()">Entrar rápido</button>
+            <button type="button" id="forgot-pass-btn" class="link-btn">
+              Esqueci-me da senha
+            </button>
           </div>
 
-          <button id="auth-submit-btn" type="submit" class="btn-primary">ENTRAR</button>
+          <button id="auth-submit-btn" type="button" class="btn-primary">ENTRAR</button>
+
+          <button id="guest-enter-btn" type="button" class="btn-secondary" style="margin-top: 10px;">
+            Entrar rápido como Visitante
+          </button>
         </form>
       </div>
     </section>
@@ -816,16 +837,16 @@
             <div class="brand-motto">Só casa verificada. Sem burla.</div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button type="button" class="icon-btn" title="Filtros" onclick="openFilterModal()">🎛️</button>
-            <button type="button" class="icon-btn" title="Sair da conta" onclick="logoutUser()">↪</button>
+            <button type="button" id="open-filter-btn" class="icon-btn" title="Filtros">🎛️</button>
+            <button type="button" id="header-logout-btn" class="icon-btn" title="Sair da conta">↪</button>
           </div>
         </div>
 
         <div class="zone-pills" id="header-zone-pills">
-          <button type="button" class="zone-pill active" data-zone="Todas" onclick="selectZone('Todas')">📍 Todas</button>
-          <button type="button" class="zone-pill" data-zone="Huambo Cidade" onclick="selectZone('Huambo Cidade')">📍 Huambo Cidade</button>
-          <button type="button" class="zone-pill" data-zone="Caála" onclick="selectZone('Caála')">📍 Caála</button>
-          <button type="button" class="zone-pill" data-zone="Centralidade" onclick="selectZone('Centralidade')">🏢 Centralidade</button>
+          <button type="button" class="zone-pill active" data-zone="Todas">📍 Todas</button>
+          <button type="button" class="zone-pill" data-zone="Huambo Cidade">📍 Huambo Cidade</button>
+          <button type="button" class="zone-pill" data-zone="Caála">📍 Caála</button>
+          <button type="button" class="zone-pill" data-zone="Centralidade">🏢 Centralidade</button>
         </div>
       </header>
 
@@ -835,17 +856,17 @@
           <span class="ad-tag">PUBLICIDADE</span>
           <div class="ad-title">Divulgue o seu imóvel ou negócio no Huambo</div>
           <p class="ad-desc">Destaque visual, contacto direto no WhatsApp e aprovação verificada sem burla.</p>
-          <button type="button" class="btn-sm primary" onclick="navigateTo('publish')">Promover agora</button>
+          <button type="button" id="banner-promote-btn" class="btn-sm primary">Promover agora</button>
         </div>
 
         <div class="card" style="padding:13px;">
           <div class="form-group" style="margin-bottom:10px;">
-            <input id="search-input" type="text" class="form-input" placeholder="Pesquisar bairro, tipo de imóvel ou item..." oninput="renderHomeFeed()" />
+            <input id="search-input" type="text" class="form-input" placeholder="Pesquisar bairro, tipo de imóvel ou item..." />
           </div>
 
           <div class="mode-toggle">
-            <button type="button" id="mode-arrendamento" class="mode-btn active" onclick="setBusinessMode('Arrendamento')">Arrendamento</button>
-            <button type="button" id="mode-venda" class="mode-btn" onclick="setBusinessMode('Venda')">Venda</button>
+            <button type="button" id="mode-arrendamento" class="mode-btn active">Arrendamento</button>
+            <button type="button" id="mode-venda" class="mode-btn">Venda</button>
           </div>
         </div>
 
@@ -863,7 +884,7 @@
             <h2 class="section-title">Imóveis disponíveis</h2>
             <p id="home-results-meta" class="section-sub" style="margin-bottom:0;">A carregar imóveis verificados...</p>
           </div>
-          <button type="button" class="btn-sm" onclick="openFilterModal()">Filtros</button>
+          <button type="button" id="section-filter-btn" class="btn-sm">Filtros</button>
         </div>
 
         <div id="properties-grid" class="props-scroll-list"></div>
@@ -877,13 +898,13 @@
           <p class="section-sub">Escolha a centralidade e deslize para baixo para ver os apartamentos</p>
 
           <div class="zone-pills" id="centralidade-pills" style="margin-top:0;">
-            <button type="button" class="zone-pill active" data-cent="Centralidade da Caála" onclick="selectCentralidade('Centralidade da Caála')">
+            <button type="button" class="zone-pill active" data-cent="Centralidade da Caála">
               Centralidade da Caála
             </button>
-            <button type="button" class="zone-pill" data-cent="Centralidade do Lossambo" onclick="selectCentralidade('Centralidade do Lossambo')">
+            <button type="button" class="zone-pill" data-cent="Centralidade do Lossambo">
               Centralidade do Lossambo
             </button>
-            <button type="button" class="zone-pill" data-cent="Centralidade Halavala" onclick="selectCentralidade('Centralidade Halavala')">
+            <button type="button" class="zone-pill" data-cent="Centralidade Halavala">
               Centralidade Halavala
             </button>
           </div>
@@ -896,7 +917,7 @@
       <!-- PAINEL 3: DETALHES DO IMÓVEL -->
       <section id="screen-details" class="screen hidden">
         <div style="margin-bottom:10px;">
-          <button type="button" class="btn-sm" onclick="navigateTo('home')">← Voltar</button>
+          <button type="button" id="back-from-details-btn" class="btn-sm">← Voltar</button>
         </div>
         <div id="detail-content"></div>
       </section>
@@ -908,45 +929,45 @@
           <p class="section-sub">Escolha o plano, preencha os dados e anexe o comprovativo de pagamento</p>
 
           <div class="plans-grid">
-            <button type="button" class="plan-card" data-plan="Normal" data-price="2000" data-days="7" onclick="selectPlan('Normal', 2000, 7)">
+            <button type="button" class="plan-card" data-plan="Normal" data-price="2000" data-days="7">
               <div class="plan-name">Publicação Normal</div>
               <div class="plan-price">2.000 Kz</div>
               <div class="plan-meta">Válido por 7 dias</div>
             </button>
 
-            <button type="button" class="plan-card active" data-plan="Destaque" data-price="4000" data-days="14" onclick="selectPlan('Destaque', 4000, 14)">
+            <button type="button" class="plan-card active" data-plan="Destaque" data-price="4000" data-days="14">
               <span class="plan-badge">Mais popular</span>
               <div class="plan-name">Destaque</div>
               <div class="plan-price">4.000 Kz</div>
               <div class="plan-meta">Marketing 14 dias</div>
             </button>
 
-            <button type="button" class="plan-card" data-plan="Mensal" data-price="10000" data-days="30" onclick="selectPlan('Mensal', 10000, 30)">
+            <button type="button" class="plan-card" data-plan="Mensal" data-price="10000" data-days="30">
               <div class="plan-name">Plano Mensal</div>
               <div class="plan-price">10.000 Kz</div>
               <div class="plan-meta">Até 30 dias</div>
             </button>
           </div>
 
-          <form id="publish-form" onsubmit="goToPaymentStep(event)">
+          <form id="publish-form">
             <div class="form-group">
               <label class="form-label" for="pub-title">Título do imóvel / oferta</label>
-              <input id="pub-title" type="text" class="form-input" placeholder="Ex: Casa T3 com quintal vedado" required />
+              <input id="pub-title" type="text" class="form-input" placeholder="Ex: Casa T3 com quintal vedado" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="pub-owner">Nome do anunciante</label>
-              <input id="pub-owner" type="text" class="form-input" placeholder="O seu nome completo" required />
+              <input id="pub-owner" type="text" class="form-input" placeholder="O seu nome completo" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="pub-whatsapp">WhatsApp / Número</label>
-              <input id="pub-whatsapp" type="text" class="form-input" value="933977529" placeholder="933977529" required />
+              <input id="pub-whatsapp" type="text" class="form-input" value="933977529" placeholder="933977529" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="pub-zone">Zona / Centralidade</label>
-              <select id="pub-zone" class="form-select" onchange="populateNeighborhoodSelect('pub-zone', 'pub-neighborhood-select', false)">
+              <select id="pub-zone" class="form-select">
                 <option value="Huambo Cidade">Huambo Cidade</option>
                 <option value="Caála">Caála</option>
                 <option value="Centralidade da Caála">Centralidade da Caála</option>
@@ -957,7 +978,7 @@
 
             <div class="form-group">
               <label class="form-label" for="pub-neighborhood-select">Bairro / Comuna / Quadra</label>
-              <select id="pub-neighborhood-select" class="form-select" onchange="toggleCustomNeighborhoodInput()" required></select>
+              <select id="pub-neighborhood-select" class="form-select"></select>
               <input id="pub-neighborhood-custom" type="text" class="form-input hidden" style="margin-top:8px;" placeholder="Escreva o nome do bairro ou bloco..." />
             </div>
 
@@ -971,12 +992,12 @@
 
             <div class="form-group">
               <label class="form-label" for="pub-price">Preço (Kz)</label>
-              <input id="pub-price" type="number" class="form-input" placeholder="Ex: 150000" min="1000" required />
+              <input id="pub-price" type="number" class="form-input" placeholder="Ex: 150000" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="pub-photos">Fotos da casa (até 5 fotos)</label>
-              <input id="pub-photos" type="file" class="form-input" accept="image/*" multiple onchange="handlePropertyPhotos(event)" />
+              <input id="pub-photos" type="file" class="form-input" accept="image/*" multiple />
               <div id="pub-photo-preview" class="photo-preview-row"></div>
             </div>
 
@@ -985,14 +1006,14 @@
               <textarea id="pub-desc" rows="3" class="form-textarea" placeholder="Quartos, WC, água, luz, quintal, acesso..."></textarea>
             </div>
 
-            <button type="submit" class="btn-primary">CONTINUAR PARA TRANSFERÊNCIA EXPRESS</button>
+            <button id="go-payment-btn" type="button" class="btn-primary">CONTINUAR PARA TRANSFERÊNCIA EXPRESS</button>
           </form>
         </div>
 
         <div id="publish-step-payment" class="card hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h2 class="section-title" style="margin:0;">Transferência Express</h2>
-            <button type="button" class="btn-sm" onclick="backToPublishForm()">← Editar dados</button>
+            <button type="button" id="back-to-pub-form-btn" class="btn-sm">← Editar dados</button>
           </div>
 
           <div id="payment-summary-box" class="payment-box"></div>
@@ -1001,7 +1022,7 @@
             <div style="font-size:0.84rem; color:var(--text-sub); margin-bottom:6px;">Referência de pagamento:</div>
             <div class="ref-row">
               <strong id="payment-ref-code" style="font-size:1rem; letter-spacing:0.5px; color:#C4B5FD;">REF: HC-0000</strong>
-              <button type="button" class="btn-sm primary" onclick="copyPaymentRef()">Copiar Ref.</button>
+              <button type="button" id="copy-ref-btn" class="btn-sm primary">Copiar Ref.</button>
             </div>
 
             <a
@@ -1015,14 +1036,14 @@
             </a>
           </div>
 
-          <form id="proof-form" onsubmit="submitPendingProperty(event)" style="margin-top:14px;">
+          <form id="proof-form" style="margin-top:14px;">
             <div class="form-group">
               <label class="form-label" for="proof-file">Anexar comprovativo no APP (imagem ou PDF)</label>
-              <input id="proof-file" type="file" class="form-input" accept="image/*,application/pdf" required onchange="handleProofFile(event)" />
+              <input id="proof-file" type="file" class="form-input" accept="image/*,application/pdf" />
               <div id="proof-preview-box" style="margin-top:8px;"></div>
             </div>
 
-            <button type="submit" class="btn-primary">ENVIAR COMPROVATIVO E SUBMETER</button>
+            <button id="submit-proof-btn" type="button" class="btn-primary">ENVIAR COMPROVATIVO E SUBMETER</button>
           </form>
         </div>
       </section>
@@ -1033,9 +1054,9 @@
           <h2 class="section-title">A minha conta e guardados</h2>
           <p id="account-summary-text" class="section-sub">Sessão ativa no Huambo casas</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-sm primary" onclick="navigateTo('publish')">+ Publicar casa</button>
-            <button type="button" class="btn-sm" onclick="openAdminGate()">🛡️ Painel do Dono</button>
-            <button type="button" class="btn-sm" onclick="logoutUser()">Sair</button>
+            <button type="button" id="acc-publish-btn" class="btn-sm primary">+ Publicar casa</button>
+            <button type="button" id="acc-admin-btn" class="btn-sm">🛡️ Painel do Dono</button>
+            <button type="button" id="acc-logout-btn" class="btn-sm">Sair</button>
           </div>
         </div>
 
@@ -1051,7 +1072,7 @@
               <h2 class="section-title">Painel do Dono</h2>
               <p class="section-sub" style="margin-bottom:0;">Huambo casas · WhatsApp: 933977529</p>
             </div>
-            <button type="button" class="btn-sm" onclick="lockAdminPanel()">Bloquear</button>
+            <button type="button" id="lock-admin-btn" class="btn-sm">Bloquear</button>
           </div>
 
           <div class="metrics-grid" style="margin-top:14px;">
@@ -1085,9 +1106,9 @@
         <div class="card">
           <h3 class="section-title">Ações Rápidas do Dono</h3>
           <div class="quick-actions">
-            <button type="button" class="btn-sm primary" onclick="navigateTo('publish')">+ Publicar Casa</button>
-            <button type="button" class="btn-sm" onclick="openOwnerCredentialsModal()">🔑 Editar Email / Senha / Nº Dono</button>
-            <button type="button" class="btn-sm" onclick="toggleAdminManageList()">Gerir anúncios</button>
+            <button type="button" id="admin-publish-btn" class="btn-sm primary">+ Publicar Casa</button>
+            <button type="button" id="admin-edit-creds-btn" class="btn-sm">🔑 Editar Email / Senha / Nº Dono</button>
+            <button type="button" id="admin-manage-scroll-btn" class="btn-sm">Gerir anúncios</button>
           </div>
         </div>
 
@@ -1110,21 +1131,21 @@
       <div class="modal-card">
         <h3 class="section-title">Acesso ao Painel do Dono</h3>
         <p class="section-sub">Introduza o e-mail e a senha do dono.</p>
-        <form onsubmit="handleAdminLogin(event)">
+        <form id="admin-login-form">
           <div class="form-group">
             <label class="form-label" for="admin-user-input">Email</label>
-            <input id="admin-user-input" type="text" class="form-input" placeholder="domingosmachado130@gmail.com" required />
+            <input id="admin-user-input" type="text" class="form-input" placeholder="domingosmachado130@gmail.com" />
           </div>
           <div class="form-group">
             <label class="form-label" for="admin-pass-input">Senha</label>
             <div class="input-wrap">
-              <input id="admin-pass-input" type="password" class="form-input" placeholder="Ausenda130#" required style="padding-right: 76px;" />
-              <button type="button" class="toggle-pass" onclick="toggleInputVisibility('admin-pass-input', this)">Mostrar</button>
+              <input id="admin-pass-input" type="password" class="form-input" placeholder="Ausenda130#" style="padding-right: 84px;" />
+              <button type="button" id="toggle-admin-pass-btn" class="toggle-pass">Mostrar</button>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-secondary" onclick="closeAdminGate()">Cancelar</button>
-            <button type="submit" class="btn-primary">Entrar</button>
+            <button type="button" id="cancel-admin-gate-btn" class="btn-secondary">Cancelar</button>
+            <button type="button" id="submit-admin-gate-btn" class="btn-primary">Entrar</button>
           </div>
         </form>
       </div>
@@ -1135,22 +1156,22 @@
       <div class="modal-card">
         <h3 class="section-title">Configurações do Dono</h3>
         <p class="section-sub">Altere o e-mail, a senha de acesso e o número principal do dono</p>
-        <form onsubmit="saveOwnerCredentials(event)">
+        <form id="owner-creds-form">
           <div class="form-group">
             <label class="form-label" for="owner-edit-email">Email do Dono</label>
-            <input id="owner-edit-email" type="email" class="form-input" required />
+            <input id="owner-edit-email" type="email" class="form-input" />
           </div>
           <div class="form-group">
             <label class="form-label" for="owner-edit-pass">Senha do Dono</label>
-            <input id="owner-edit-pass" type="text" class="form-input" required />
+            <input id="owner-edit-pass" type="text" class="form-input" />
           </div>
           <div class="form-group">
             <label class="form-label" for="owner-edit-phone">Número de Telefone / WhatsApp do Dono</label>
-            <input id="owner-edit-phone" type="text" class="form-input" placeholder="933977529" required />
+            <input id="owner-edit-phone" type="text" class="form-input" placeholder="933977529" />
           </div>
           <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-secondary" onclick="closeOwnerCredentialsModal()">Fechar</button>
-            <button type="submit" class="btn-primary">Guardar Alterações</button>
+            <button type="button" id="close-owner-creds-btn" class="btn-secondary">Fechar</button>
+            <button type="button" id="save-owner-creds-btn" class="btn-primary">Guardar Alterações</button>
           </div>
         </form>
       </div>
@@ -1161,19 +1182,19 @@
       <div class="modal-card">
         <h3 class="section-title">Editar Imóvel</h3>
         <p class="section-sub">Altere dados, preço, número, imagem ou estado</p>
-        <form onsubmit="saveEditedProperty(event)">
+        <form id="edit-prop-form">
           <input id="edit-prop-id" type="hidden" />
           <div class="form-group">
             <label class="form-label" for="edit-prop-title">Título</label>
-            <input id="edit-prop-title" type="text" class="form-input" required />
+            <input id="edit-prop-title" type="text" class="form-input" />
           </div>
           <div class="form-group">
             <label class="form-label" for="edit-prop-price">Preço (Kz)</label>
-            <input id="edit-prop-price" type="number" class="form-input" min="1" required />
+            <input id="edit-prop-price" type="number" class="form-input" />
           </div>
           <div class="form-group">
             <label class="form-label" for="edit-prop-phone">Número / WhatsApp</label>
-            <input id="edit-prop-phone" type="text" class="form-input" required />
+            <input id="edit-prop-phone" type="text" class="form-input" />
           </div>
           <div class="form-group">
             <label class="form-label" for="edit-prop-status">Estado de Publicação</label>
@@ -1195,7 +1216,7 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="edit-prop-neigh">Bairro / Quadra / Bloco</label>
-            <input id="edit-prop-neigh" type="text" class="form-input" required />
+            <input id="edit-prop-neigh" type="text" class="form-input" />
           </div>
           <div class="form-group">
             <label class="form-label" for="edit-prop-type">Tipo</label>
@@ -1210,12 +1231,12 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="edit-prop-photo">Alterar Imagem</label>
-            <input id="edit-prop-photo" type="file" class="form-input" accept="image/*" onchange="handleEditPropertyPhoto(event)" />
+            <input id="edit-prop-photo" type="file" class="form-input" accept="image/*" />
             <img id="edit-prop-photo-preview" class="photo-preview-img" style="margin-top:8px;" alt="Pré-visualização" />
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" style="flex:1;" onclick="closeEditPropertyModal()">Cancelar</button>
-            <button type="submit" class="btn-primary" style="flex:1;">Guardar</button>
+            <button type="button" id="cancel-edit-prop-btn" class="btn-secondary" style="flex:1;">Cancelar</button>
+            <button type="button" id="save-edit-prop-btn" class="btn-primary" style="flex:1;">Guardar</button>
           </div>
         </form>
       </div>
@@ -1226,12 +1247,12 @@
       <div class="modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h3 class="section-title" style="margin:0;">Filtrar Imóveis</h3>
-          <button type="button" class="btn-sm" onclick="closeFilterModal()">✕</button>
+          <button type="button" id="close-filter-btn" class="btn-sm">✕</button>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="filter-zone">Zona / Centralidade</label>
-          <select id="filter-zone" class="form-select" onchange="populateNeighborhoodSelect('filter-zone', 'filter-neighborhood', true)">
+          <select id="filter-zone" class="form-select">
             <option value="Todas">Todas as zonas</option>
             <option value="Huambo Cidade">Huambo Cidade</option>
             <option value="Caála">Caála</option>
@@ -1252,31 +1273,31 @@
         </div>
 
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-secondary" onclick="resetFilters()">Limpar</button>
-          <button type="button" class="btn-primary" onclick="applyFiltersFromModal()">Aplicar</button>
+          <button type="button" id="reset-filter-btn" class="btn-secondary">Limpar</button>
+          <button type="button" id="apply-filter-btn" class="btn-primary">Aplicar</button>
         </div>
       </div>
     </div>
 
     <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
     <nav id="bottom-nav" class="bottom-nav hidden">
-      <button type="button" class="nav-item active" data-nav="home" onclick="navigateTo('home')">
+      <button type="button" class="nav-item active" data-nav="home">
         <span>🏠</span>
         <span>Início</span>
       </button>
-      <button type="button" class="nav-item" data-nav="centralidades" onclick="navigateTo('centralidades')">
+      <button type="button" class="nav-item" data-nav="centralidades">
         <span>🏢</span>
         <span>Centralidades</span>
       </button>
-      <button type="button" class="nav-item" data-nav="publish" onclick="navigateTo('publish')">
+      <button type="button" class="nav-item" data-nav="publish">
         <span>➕</span>
         <span>Publicar</span>
       </button>
-      <button type="button" class="nav-item" data-nav="favorites" onclick="navigateTo('favorites')">
+      <button type="button" class="nav-item" data-nav="favorites">
         <span>❤️</span>
         <span>Conta</span>
       </button>
-      <button type="button" class="nav-item" data-nav="admin" onclick="openAdminGate()">
+      <button type="button" class="nav-item" data-nav="admin">
         <span>🛡️</span>
         <span>Painel</span>
       </button>
@@ -1286,231 +1307,65 @@
   </div>
 
   <script>
-    const STORAGE_KEYS = {
-      users: "hc_dark_users_v5",
-      session: "hc_dark_session_v5",
-      properties: "hc_dark_properties_v5",
-      favorites: "hc_dark_favorites_v5",
-      likedIds: "hc_dark_liked_v5",
-      comments: "hc_dark_comments_v5",
-      stats: "hc_dark_stats_v5",
-      ownerConfig: "hc_dark_owner_cfg_v5",
-      adminAuth: "hc_dark_admin_auth_v5"
-    };
-
-    const DEFAULT_OWNER_CONFIG = {
-      email: "domingosmachado130@gmail.com",
-      password: "Ausenda130#",
-      phone: "244933977529"
-    };
-
-    const NEIGHBORHOODS_BY_ZONE = {
-      "Huambo Cidade": [
-        "Académico", "Benfica", "Bom Pastor", "Cacilhas", "Cidade Alta",
-        "Cidade Baixa", "Comandante Bula", "Cruzeiro", "Fátima", "Fazenda",
-        "Kasseque I", "Kasseque II", "Kasseque III", "Kilombo", "Nossa Senhora da Graça",
-        "São João", "São José", "São Pedro", "Sassonde"
-      ],
-      "Caála": [
-        "Sede / Centro da Caála", "Bairro Azul", "Bairro Novo", "Bairro Popular",
-        "Benfica da Caála", "Calenga", "Catata", "CRC", "Cuíma", "Estação da Caála"
-      ],
-      "Centralidade da Caála": [
-        "Quadra 1", "Quadra 2", "Quadra 5", "Quadra 8", "Quadra 11", "Quadra 14", "Bloco 1", "Bloco 2", "Bloco 5 · Ap. 12"
-      ],
-      "Centralidade do Lossambo": [
-        "Quadra 1", "Quadra 3", "Quadra 6", "Quadra 9", "Bloco A", "Bloco B", "Bloco C"
-      ],
-      "Centralidade Halavala": [
-        "Quadra 1", "Quadra 4", "Quadra 7", "Quadra 10", "Bloco 1", "Bloco 2", "Bloco 3"
-      ]
-    };
-
-    const DEFAULT_PROPERTIES = [
-      {
-        id: "prop-1",
-        title: "Casa T3 com quintal vedado",
-        owner: "Equipa Huambo casas",
-        whatsapp: "244933977529",
-        zone: "Huambo Cidade",
-        neighborhood: "Benfica",
-        type: "Arrendamento",
-        price: 150000,
-        plan: "Destaque",
-        marketing: true,
-        verified: true,
-        status: "APROVADO",
-        likes: 24,
-        desc: "3 quartos, 2 WC, quintal pavimentado, água da rede e boa iluminação.",
-        photo: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=70",
-        ref: "REF: HC-101",
-        proofName: "Verificado"
-      },
-      {
-        id: "prop-2",
-        title: "Apartamento T2 · Quadra 11",
-        owner: "Gestão Centralidades",
-        whatsapp: "244933977529",
-        zone: "Centralidade da Caála",
-        neighborhood: "Bloco 5 · Ap. 12",
-        type: "Arrendamento",
-        price: 120000,
-        plan: "Mensal",
-        marketing: true,
-        verified: true,
-        status: "APROVADO",
-        likes: 32,
-        desc: "2 quartos, 1 WC, 1.º andar, condomínio organizado e água/luz estáveis.",
-        photo: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=70",
-        ref: "REF: HC-102",
-        proofName: "Verificado"
-      },
-      {
-        id: "prop-3",
-        title: "Vivenda T4 moderna",
-        owner: "Imobiliária Planalto",
-        whatsapp: "244933977529",
-        zone: "Caála",
-        neighborhood: "CRC",
-        type: "Venda",
-        price: 18500000,
-        plan: "Destaque",
-        marketing: true,
-        verified: true,
-        status: "APROVADO",
-        likes: 19,
-        desc: "4 quartos (2 suítes), cozinha equipada, garagem e quintal amplo.",
-        photo: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70",
-        ref: "REF: HC-103",
-        proofName: "Verificado"
-      }
-    ];
-
-    const memoryStore = {};
-    let adminMemoryFlag = false;
-    let authMode = "login";
-    let currentZone = "Todas";
-    let currentBusinessMode = "Arrendamento";
-    let currentCentralidade = "Centralidade da Caála";
-    let selectedPlan = { name: "Destaque", price: 4000, days: 14 };
-    let draftProperty = null;
-    let draftPhotos = [];
-    let draftProof = { name: "", dataUrl: "" };
-    let editPhotoTemp = "";
-    let filters = { zone: "Todas", neighborhood: "", maxPrice: "" };
-
-    function escapeHTML(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function readJSON(key, fallback) {
-      try {
-        const raw = window.localStorage ? window.localStorage.getItem(key) : null;
-        if (raw !== null) return JSON.parse(raw);
-      } catch {}
-      if (Object.prototype.hasOwnProperty.call(memoryStore, key)) {
+    (function () {
+      var MEMORY_STORE = {};
+      function safeGetItem(key) {
         try {
-          return JSON.parse(memoryStore[key]);
-        } catch {}
+          var v = window.localStorage.getItem(key);
+          if (v !== null) return v;
+        } catch (err) {}
+        try {
+          var v2 = window.sessionStorage.getItem(key);
+          if (v2 !== null) return v2;
+        } catch (err2) {}
+        return Object.prototype.hasOwnProperty.call(MEMORY_STORE, key) ? MEMORY_STORE[key] : null;
       }
-      return fallback;
-    }
 
-    function writeJSON(key, value) {
-      const serialized = JSON.stringify(value);
-      memoryStore[key] = serialized;
-      try {
-        if (window.localStorage) {
-          window.localStorage.setItem(key, serialized);
-        }
-      } catch {}
-    }
+      function safeSetItem(key, val) {
+        MEMORY_STORE[key] = val;
+        try { window.localStorage.setItem(key, val); } catch (err) {}
+        try { window.sessionStorage.setItem(key, val); } catch (err2) {}
+      }
 
-    function removeKey(key) {
-      delete memoryStore[key];
-      try {
-        if (window.localStorage) window.localStorage.removeItem(key);
-      } catch {}
-    }
+      function safeRemoveItem(key) {
+        delete MEMORY_STORE[key];
+        try { window.localStorage.removeItem(key); } catch (err) {}
+        try { window.sessionStorage.removeItem(key); } catch (err2) {}
+      }
 
-    function getOwnerConfig() {
-      const cfg = readJSON(STORAGE_KEYS.ownerConfig, null);
-      return {
-        email: String(cfg?.email || DEFAULT_OWNER_CONFIG.email).trim(),
-        password: String(cfg?.password || DEFAULT_OWNER_CONFIG.password),
-        phone: String(cfg?.phone || DEFAULT_OWNER_CONFIG.phone).trim()
+      var STORAGE_KEYS = {
+        users: "hc_dark_users_v6",
+        session: "hc_dark_session_v6",
+        properties: "hc_dark_properties_v6",
+        favorites: "hc_dark_favorites_v6",
+        likedIds: "hc_dark_liked_v6",
+        comments: "hc_dark_comments_v6",
+        stats: "hc_dark_stats_v6",
+        ownerConfig: "hc_dark_owner_cfg_v6",
+        adminAuth: "hc_dark_admin_auth_v6",
+        adminLock: "hc_dark_admin_lock_v6"
       };
-    }
 
-    function ensureSeedData() {
-      if (!readJSON(STORAGE_KEYS.properties, null)) {
-        writeJSON(STORAGE_KEYS.properties, DEFAULT_PROPERTIES);
-      }
-      if (!readJSON(STORAGE_KEYS.comments, null)) {
-        writeJSON(STORAGE_KEYS.comments, {
-          "prop-1": [{ author: "Carlos", text: "Quintal muito bom e zona calma." }]
-        });
-      }
-      if (!readJSON(STORAGE_KEYS.stats, null)) {
-        writeJSON(STORAGE_KEYS.stats, { whatsappClicks: 48, onlineNow: 1 });
-      }
-      if (!readJSON(STORAGE_KEYS.users, null)) {
-        writeJSON(STORAGE_KEYS.users, []);
-      }
-    }
+      var DEFAULT_OWNER_CONFIG = {
+        email: "domingosmachado130@gmail.com",
+        password: "Ausenda130#",
+        phone: "244933977529"
+      };
 
-    function showToast(msg) {
-      const box = document.getElementById("toast-box");
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 2600);
-    }
-
-    function formatKz(val) {
-      return Number(val || 0).toLocaleString("pt-PT") + " Kz";
-    }
-
-    function toggleInputVisibility(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      if (inp.type === "password") {
-        inp.type = "text";
-        btn.textContent = "Ocultar";
-      } else {
-        inp.type = "password";
-        btn.textContent = "Mostrar";
-      }
-    }
-
-    function populateNeighborhoodSelect(zoneSelectId, targetSelectId, isFilter) {
-      const zoneVal = document.getElementById(zoneSelectId)?.value || "Todas";
-      const target = document.getElementById(targetSelectId);
-      if (!target) return;
-
-      const list = zoneVal === "Todas"
-        ? Array.from(new Set(Object.values(NEIGHBORHOODS_BY_ZONE).flat())).sort((a, b) => a.localeCompare(b, "pt"))
-        : [...(NEIGHBORHOODS_BY_ZONE[zoneVal] || [])];
-
-      if (isFilter) {
-        target.innerHTML = `<option value="">Todos</option>` +
-          list.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
-      } else {
-        target.innerHTML = list.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("") +
-          `<option value="__OUTRO__">Outro bairro / bloco...</option>`;
-        toggleCustomNeighborhoodInput();
-      }
-    }
-
-    function toggleCustomNeighborhoodInput() {
-      const sel = document.getElementById("pub-neighborhood-select");
-      const customInp = document.getElementById("pub-neighborhood-custom");
-      if (!sel || !customInp) return;
-      const isOther = sel.value === "__OUTRO__";
-      customInp.classList.
+      var NEIGHBORHOODS_BY_ZONE = {
+        "Huambo Cidade": [
+          "Académico", "Benfica", "Bom Pastor", "Cacilhas", "Cidade Alta",
+          "Cidade Baixa", "Comandante Bula", "Cruzeiro", "Fátima", "Fazenda",
+          "Kasseque I", "Kasseque II", "Kasseque III", "Kilombo", "Nossa Senhora da Graça",
+          "São João", "São José", "São Pedro", "Sassonde"
+        ],
+        "Caála": [
+          "Sede / Centro da Caála", "Bairro Azul", "Bairro Novo", "Bairro Popular",
+          "Benfica da Caála", "Calenga", "Catata", "CRC", "Cuíma", "Estação da Caála"
+        ],
+        "Centralidade da Caála": [
+          "Quadra 1", "Quadra 2", "Quadra 5", "Quadra 8", "Quadra 11", "Quadra 14", "Bloco 1", "Bloco 2", "Bloco 5 · Ap. 12"
+        ],
+        "Centralidade do Lossambo": [
+          "Quadra 1", "Quadra 3", "Quadra 6", "Quadra 9", "Bloco A", "Bloco B", "Bloco C"
+        
