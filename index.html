@@ -783,13 +783,13 @@
 
           <div class="form-group">
             <label class="form-label" for="auth-identifier">Email ou telefone</label>
-            <input id="auth-identifier" type="text" class="form-input" placeholder="o.seu@email.com ou 933977529" required />
+            <input id="auth-identifier" type="text" class="form-input" placeholder="o.seu@email.com ou 933977529" />
           </div>
 
           <div class="form-group">
             <label class="form-label" for="auth-password">Senha</label>
             <div class="input-wrap">
-              <input id="auth-password" type="password" class="form-input" placeholder="••••••••" required style="padding-right: 76px;" />
+              <input id="auth-password" type="password" class="form-input" placeholder="••••••••" style="padding-right: 76px;" />
               <button type="button" class="toggle-pass" onclick="toggleInputVisibility('auth-password', this)">Mostrar</button>
             </div>
           </div>
@@ -799,9 +799,7 @@
               <input id="auth-remember" type="checkbox" checked />
               <span>Lembrar-me neste telemóvel</span>
             </label>
-            <button type="button" class="link-btn" onclick="showToast('Use o seu e-mail ou número para redefinir.')">
-              Esqueci-me da senha
-            </button>
+            <button type="button" class="link-btn" onclick="quickGuestAccess()">Entrar rápido</button>
           </div>
 
           <button id="auth-submit-btn" type="submit" class="btn-primary">ENTRAR</button>
@@ -1233,4 +1231,286 @@
 
         <div class="form-group">
           <label class="form-label" for="filter-zone">Zona / Centralidade</label>
-          <select
+          <select id="filter-zone" class="form-select" onchange="populateNeighborhoodSelect('filter-zone', 'filter-neighborhood', true)">
+            <option value="Todas">Todas as zonas</option>
+            <option value="Huambo Cidade">Huambo Cidade</option>
+            <option value="Caála">Caála</option>
+            <option value="Centralidade da Caála">Centralidade da Caála</option>
+            <option value="Centralidade do Lossambo">Centralidade do Lossambo</option>
+            <option value="Centralidade Halavala">Centralidade Halavala</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="filter-neighborhood">Bairro / Comuna / Quadra</label>
+          <select id="filter-neighborhood" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="filter-max-price">Preço máximo (Kz)</label>
+          <input id="filter-max-price" type="number" class="form-input" placeholder="Ex: 250000" />
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-secondary" onclick="resetFilters()">Limpar</button>
+          <button type="button" class="btn-primary" onclick="applyFiltersFromModal()">Aplicar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+    <nav id="bottom-nav" class="bottom-nav hidden">
+      <button type="button" class="nav-item active" data-nav="home" onclick="navigateTo('home')">
+        <span>🏠</span>
+        <span>Início</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="centralidades" onclick="navigateTo('centralidades')">
+        <span>🏢</span>
+        <span>Centralidades</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="publish" onclick="navigateTo('publish')">
+        <span>➕</span>
+        <span>Publicar</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="favorites" onclick="navigateTo('favorites')">
+        <span>❤️</span>
+        <span>Conta</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="admin" onclick="openAdminGate()">
+        <span>🛡️</span>
+        <span>Painel</span>
+      </button>
+    </nav>
+
+    <div id="toast-box" class="toast hidden"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      users: "hc_dark_users_v5",
+      session: "hc_dark_session_v5",
+      properties: "hc_dark_properties_v5",
+      favorites: "hc_dark_favorites_v5",
+      likedIds: "hc_dark_liked_v5",
+      comments: "hc_dark_comments_v5",
+      stats: "hc_dark_stats_v5",
+      ownerConfig: "hc_dark_owner_cfg_v5",
+      adminAuth: "hc_dark_admin_auth_v5"
+    };
+
+    const DEFAULT_OWNER_CONFIG = {
+      email: "domingosmachado130@gmail.com",
+      password: "Ausenda130#",
+      phone: "244933977529"
+    };
+
+    const NEIGHBORHOODS_BY_ZONE = {
+      "Huambo Cidade": [
+        "Académico", "Benfica", "Bom Pastor", "Cacilhas", "Cidade Alta",
+        "Cidade Baixa", "Comandante Bula", "Cruzeiro", "Fátima", "Fazenda",
+        "Kasseque I", "Kasseque II", "Kasseque III", "Kilombo", "Nossa Senhora da Graça",
+        "São João", "São José", "São Pedro", "Sassonde"
+      ],
+      "Caála": [
+        "Sede / Centro da Caála", "Bairro Azul", "Bairro Novo", "Bairro Popular",
+        "Benfica da Caála", "Calenga", "Catata", "CRC", "Cuíma", "Estação da Caála"
+      ],
+      "Centralidade da Caála": [
+        "Quadra 1", "Quadra 2", "Quadra 5", "Quadra 8", "Quadra 11", "Quadra 14", "Bloco 1", "Bloco 2", "Bloco 5 · Ap. 12"
+      ],
+      "Centralidade do Lossambo": [
+        "Quadra 1", "Quadra 3", "Quadra 6", "Quadra 9", "Bloco A", "Bloco B", "Bloco C"
+      ],
+      "Centralidade Halavala": [
+        "Quadra 1", "Quadra 4", "Quadra 7", "Quadra 10", "Bloco 1", "Bloco 2", "Bloco 3"
+      ]
+    };
+
+    const DEFAULT_PROPERTIES = [
+      {
+        id: "prop-1",
+        title: "Casa T3 com quintal vedado",
+        owner: "Equipa Huambo casas",
+        whatsapp: "244933977529",
+        zone: "Huambo Cidade",
+        neighborhood: "Benfica",
+        type: "Arrendamento",
+        price: 150000,
+        plan: "Destaque",
+        marketing: true,
+        verified: true,
+        status: "APROVADO",
+        likes: 24,
+        desc: "3 quartos, 2 WC, quintal pavimentado, água da rede e boa iluminação.",
+        photo: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=70",
+        ref: "REF: HC-101",
+        proofName: "Verificado"
+      },
+      {
+        id: "prop-2",
+        title: "Apartamento T2 · Quadra 11",
+        owner: "Gestão Centralidades",
+        whatsapp: "244933977529",
+        zone: "Centralidade da Caála",
+        neighborhood: "Bloco 5 · Ap. 12",
+        type: "Arrendamento",
+        price: 120000,
+        plan: "Mensal",
+        marketing: true,
+        verified: true,
+        status: "APROVADO",
+        likes: 32,
+        desc: "2 quartos, 1 WC, 1.º andar, condomínio organizado e água/luz estáveis.",
+        photo: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=70",
+        ref: "REF: HC-102",
+        proofName: "Verificado"
+      },
+      {
+        id: "prop-3",
+        title: "Vivenda T4 moderna",
+        owner: "Imobiliária Planalto",
+        whatsapp: "244933977529",
+        zone: "Caála",
+        neighborhood: "CRC",
+        type: "Venda",
+        price: 18500000,
+        plan: "Destaque",
+        marketing: true,
+        verified: true,
+        status: "APROVADO",
+        likes: 19,
+        desc: "4 quartos (2 suítes), cozinha equipada, garagem e quintal amplo.",
+        photo: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70",
+        ref: "REF: HC-103",
+        proofName: "Verificado"
+      }
+    ];
+
+    const memoryStore = {};
+    let adminMemoryFlag = false;
+    let authMode = "login";
+    let currentZone = "Todas";
+    let currentBusinessMode = "Arrendamento";
+    let currentCentralidade = "Centralidade da Caála";
+    let selectedPlan = { name: "Destaque", price: 4000, days: 14 };
+    let draftProperty = null;
+    let draftPhotos = [];
+    let draftProof = { name: "", dataUrl: "" };
+    let editPhotoTemp = "";
+    let filters = { zone: "Todas", neighborhood: "", maxPrice: "" };
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function readJSON(key, fallback) {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+        if (raw !== null) return JSON.parse(raw);
+      } catch {}
+      if (Object.prototype.hasOwnProperty.call(memoryStore, key)) {
+        try {
+          return JSON.parse(memoryStore[key]);
+        } catch {}
+      }
+      return fallback;
+    }
+
+    function writeJSON(key, value) {
+      const serialized = JSON.stringify(value);
+      memoryStore[key] = serialized;
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, serialized);
+        }
+      } catch {}
+    }
+
+    function removeKey(key) {
+      delete memoryStore[key];
+      try {
+        if (window.localStorage) window.localStorage.removeItem(key);
+      } catch {}
+    }
+
+    function getOwnerConfig() {
+      const cfg = readJSON(STORAGE_KEYS.ownerConfig, null);
+      return {
+        email: String(cfg?.email || DEFAULT_OWNER_CONFIG.email).trim(),
+        password: String(cfg?.password || DEFAULT_OWNER_CONFIG.password),
+        phone: String(cfg?.phone || DEFAULT_OWNER_CONFIG.phone).trim()
+      };
+    }
+
+    function ensureSeedData() {
+      if (!readJSON(STORAGE_KEYS.properties, null)) {
+        writeJSON(STORAGE_KEYS.properties, DEFAULT_PROPERTIES);
+      }
+      if (!readJSON(STORAGE_KEYS.comments, null)) {
+        writeJSON(STORAGE_KEYS.comments, {
+          "prop-1": [{ author: "Carlos", text: "Quintal muito bom e zona calma." }]
+        });
+      }
+      if (!readJSON(STORAGE_KEYS.stats, null)) {
+        writeJSON(STORAGE_KEYS.stats, { whatsappClicks: 48, onlineNow: 1 });
+      }
+      if (!readJSON(STORAGE_KEYS.users, null)) {
+        writeJSON(STORAGE_KEYS.users, []);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    function formatKz(val) {
+      return Number(val || 0).toLocaleString("pt-PT") + " Kz";
+    }
+
+    function toggleInputVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Ocultar";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Mostrar";
+      }
+    }
+
+    function populateNeighborhoodSelect(zoneSelectId, targetSelectId, isFilter) {
+      const zoneVal = document.getElementById(zoneSelectId)?.value || "Todas";
+      const target = document.getElementById(targetSelectId);
+      if (!target) return;
+
+      const list = zoneVal === "Todas"
+        ? Array.from(new Set(Object.values(NEIGHBORHOODS_BY_ZONE).flat())).sort((a, b) => a.localeCompare(b, "pt"))
+        : [...(NEIGHBORHOODS_BY_ZONE[zoneVal] || [])];
+
+      if (isFilter) {
+        target.innerHTML = `<option value="">Todos</option>` +
+          list.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
+      } else {
+        target.innerHTML = list.map((b) => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("") +
+          `<option value="__OUTRO__">Outro bairro / bloco...</option>`;
+        toggleCustomNeighborhoodInput();
+      }
+    }
+
+    function toggleCustomNeighborhoodInput() {
+      const sel = document.getElementById("pub-neighborhood-select");
+      const customInp = document.getElementById("pub-neighborhood-custom");
+      if (!sel || !customInp) return;
+      const isOther = sel.value === "__OUTRO__";
+      customInp.classList.
